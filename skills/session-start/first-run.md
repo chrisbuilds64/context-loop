@@ -137,6 +137,11 @@ Offer what can be done, in this order:
 - **Anything else** (they ask what this means): explain in one or two plain sentences and ask
   again. You cannot move to another folder yourself.
 
+**Never over a context that is there.** If the place an answer names already holds a `context`
+folder with files in it, create nothing and copy nothing over it. Say one line, "<place> already
+holds a context. I use that one; nothing was created.", and treat the answer as "I already have
+a context" for that folder.
+
 **Creating the state.** The starting files are in `scaffold/`, in this skill's own directory,
 beside this file. Copy that folder into the chosen place as `context/` (into the empty `context`
 folder if `/where` made one), and set the date at the top of `context/PROJECT-STATE.md` to
