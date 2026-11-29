@@ -59,7 +59,7 @@ merge_agent_dir() {
   if [ "$FRESH" = "1" ]; then
     echo "Installed: $AGENT_DIR"
   else
-    echo "Installed into $AGENT_DIR: the twelve procedures and the hooks"
+    echo "Installed into $AGENT_DIR: the thirteen procedures and the hooks"
   fi
 }
 
@@ -82,10 +82,10 @@ done < <(find "$STAGE" -mindepth 1 -maxdepth 1 | sort)
 
 echo
 COUNT=$(find "$DEST/$AGENT_DIR/skills" -mindepth 1 -maxdepth 1 -type d 2>/dev/null | wc -l | tr -d ' ')
-if [ "$COUNT" -ge 12 ]; then
-  echo "All twelve procedures are in place."
+if [ "$COUNT" -ge 13 ]; then
+  echo "All thirteen procedures are in place."
 else
-  echo "WARNING: expected twelve procedures, found $COUNT — check $DEST/$AGENT_DIR/skills/"
+  echo "WARNING: expected thirteen procedures, found $COUNT — check $DEST/$AGENT_DIR/skills/"
   exit 1
 fi
 

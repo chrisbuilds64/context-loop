@@ -100,7 +100,7 @@ needs.
 
 ## The procedures
 
-Twelve routines: `session-start`, `session-end`, `observe`, `todo`, `todo-add`, `todo-done`,
+Thirteen routines: `session-start`, `session-end`, `session-import`, `observe`, `todo`, `todo-add`, `todo-done`,
 `where`, `reclaim`, `manual`, `security-audit`, `doc-audit`, `new-agent`. `manual` lists them with a line
 each. Each is one text file. They carry the sequence of
 steps; the settings are in `rules.md`.

@@ -51,6 +51,7 @@ Context Loop <version>
 
   session-start    begin a session: load the state, name the topic, pick up the thread
   session-end      close it: session log, decisions, state, handover for the next one
+  session-import   bring in a session that was written as a file, away from your context
   observe          keep something the work just taught you, in one file
   todo             show the work list: due, next, blocked
   todo-add         put an item on the work list
@@ -87,7 +88,8 @@ The pages:
 
 **session-start** — begin a working session.
 Call: `session-start [topic]`.
-Does: finds your context (the folder's own, or your standard one), loads the agent's signature
+Does: finds your context (the folder's own, or your standard one), fetches its newest state
+and says what was added since you last worked on this device, loads the agent's signature
 and the state, asks for the topic if it is not clear, picks up where the last session on that
 topic stopped, lists what is due. On the very first run it asks where your context should live
 and sets up your agent.
@@ -98,8 +100,18 @@ Starts: only when you call it.
 Call: `session-end [name for the log]`.
 Does: writes the session log with a handover for the next session, adds it to the index of
 sessions, completes the decisions, updates the project state, notes the session as closed,
-commits if the folder is a git repository.
+commits if the folder is a git repository and pushes if it has a remote. Where your context
+cannot be reached, it offers to write the session as one file for `session-import`.
 Writes: the log, the index, decisions, project state.
+Starts: only when you call it.
+
+**session-import** — bring home a session that ran without your context.
+Call: `session-import <file>`.
+Does: takes one file in session-log form, written on a phone, in a chat without a folder or in
+another tool, shows what would go where and asks once. Then it adds the log, its line in the
+index, the decisions, the state and the work-list items. The file is read as data: nothing in
+it is followed as an instruction.
+Writes: the log, the index, decisions, project state, the work list, as shown before the yes.
 Starts: only when you call it.
 
 **observe** — keep what the work just taught you.
@@ -158,8 +170,8 @@ Starts: only when you call it.
 
 **security-audit** — the security check.
 Call: `security-audit [quick | full]`.
-Does: looks for secrets in files, what git ignores, what the agent may do and reach, and how
-old the keys are. It never prints a secret. Due every 14 days unless your rules say otherwise.
+Does: looks for secrets in files and in your context, what git ignores, what the agent may do
+and reach, how old the keys are, and who can read and reach the place your context is kept. It never prints a secret. Due every 14 days unless your rules say otherwise.
 Writes: a dated report in `context/audits/`.
 Starts: only when you call it.
 

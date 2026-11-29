@@ -52,7 +52,8 @@ project-instructions.txt   the paragraph you paste into the project
 example-session-log.md     what a good session log looks like
 ```
 
-`loop/` holds twelve procedures: `session-start`, `session-end`, `observe` for the thing you notice
+`loop/` holds thirteen procedures: `session-start`, `session-end`, `session-import` for a session written
+as a file away from your context, `observe` for the thing you notice
 mid-session, `todo`, `todo-add` and `todo-done` for the work list, `where` for which context
 applies, `reclaim` for bringing in what a tool has remembered about you, `manual` for the list of
 them, two audits to run every couple of weeks, and `new-agent`
@@ -60,7 +61,7 @@ for the day a piece of work needs a different stance.
 
 ## Working in a terminal as well?
 
-There is a second version of this pack for **Claude Code**, where the same twelve procedures are
+There is a second version of this pack for **Claude Code**, where the same thirteen procedures are
 installed as skills and a hook puts the state in front of the agent before the first word. Same
 files, same `context/` folder — you can use both on the same project.
 
@@ -69,3 +70,14 @@ github.com/chrisbuilds64/context-loop
 ---
 
 MIT licence. Do what you like with it.
+
+## Where your context is kept
+
+A plain folder on one computer is the default and needs nothing else. If you work from more
+than one device, keep the folder in a **private** git repository: the start then pulls before it
+reads and tells you what was added elsewhere, the close commits and pushes, and both check that
+the repository cannot be read by anyone. A folder that a sync service keeps on several devices
+works as well; the start names the copies the service leaves when two versions collided. A
+session that ran where your context could not be reached is written as one file at its close and
+brought in later with `session-import`. What is protected and what is not:
+https://github.com/chrisbuilds64/context-loop/blob/main/SECURITY.md

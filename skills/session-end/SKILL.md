@@ -26,8 +26,46 @@ context in this conversation, it is that one. Otherwise look, in this order: a `
 in the working folder; the place on the line marked `default` in the file
 `.context-loop/contexts.md` in the person's home folder; another folder connected to this
 session whose `context/rules.md` says `default-context: yes`. Read `context/…` as a path inside
-that place, in commands as well. If there is none, say in one line that there is no context yet
-and that `/session-start` sets one up, and stop.
+that place, in commands as well.
+
+**If there is none,** this session ran without a reachable context: on a phone, in a chat with
+no folder, in another tool. If the person has a context somewhere else, the session need not be
+lost. Ask once, yes or no: "I cannot reach your context from here. Shall I write this session
+as one file that `/session-import` brings into your context later?" On yes, write the session
+as described in Steps 1 to 3, with these differences, and then stop:
+
+- It is one file, `<YYYY-MM-DD>_<slug>.md`, in the working folder; where there is no folder to
+  write to, show it as text to copy.
+- The rules of the context are out of reach, so the form is given here. Use exactly this
+  beginning, and then the sections `## What happened`, `## Decisions`, `## Open` and
+  `## Continuation Thread` (what is still open, and the sentence the next session would begin
+  with):
+
+  ```markdown
+  # Session <YYYY-MM-DD> — <title>
+
+  **To import:** written without a reachable context, in <the tool you run in, or "a chat">, on <YYYY-MM-DD>
+
+  **Date:** <YYYY-MM-DD>
+  **Closed:** <YYYY-MM-DD HH:MM>
+  **Agent:** <the name you worked under, or the name of the tool>
+  **Topics:** <what the session was about, in the person's words>
+  **Summary:** <one sentence>
+  **Keywords:** <words somebody would search for>
+
+  ---
+  ```
+- Topic names are the person's words; the import brings them to the names of the context.
+- Decisions stand in the section "Decisions", one per line, with the reason if one was said.
+- Two more sections, each only if it has something to hold: `## For the project state` (lines
+  for what is being worked on and what is next) and `## For the work list` (one item per line,
+  with a date if one was named).
+- No index, no state, no commit: the import does that.
+
+Then say where the file is and how it comes home: "Give this file to `/session-import` in a
+session that reaches your context." Print its name without path or extension in a code block
+as the last thing, as Step 8 describes. On no, or if the person has no context yet, say in one line
+that `/session-start` sets one up, and stop.
 
 
 Read `context/rules.md` if you have not read it in this session. It says what a session log
@@ -36,6 +74,17 @@ this project runs at the close. **Where it differs from this procedure, the rule
 `language:` setting is the language everything in this procedure is written in; section names
 given here in English may stand in that language in the project. Match them by meaning. The
 field names in the head of a session log are never translated.
+
+**Fetch the newest state before you write.** While this session ran, another device may have
+closed one. If the folder of the context lies in a git repository whose branch follows one on a
+remote, run `git -C <place> pull --ff-only` once, before the first file is written. If it
+brought something, say in one line that a newer state arrived, and read every file again before
+you change it, as this procedure asks anyway. If it refuses or cannot reach the remote, say so
+in one line with the reason and carry on: no merge, no rebase, no stash. The commit of this
+session stays local then, and the report says that the two states have to be brought together
+by the person. If the rules say not to fetch, the rules win. In a context that is not a git
+repository, list the files under `context/` whose name contains `conflicted copy`, `(conflict`,
+`.sync-conflict-` or `-conflict-`, and name them in the report.
 
 If the file does not exist, this project was set up before the rules had a file of their own.
 Say so in one line, close the session in the default shape (a log with its head, What happened,
@@ -129,8 +178,9 @@ Three kinds of thing are said in a session and lost in a log. Look for them now.
 
 **A standing rule, or a fact about the project.** "From now on, always …", "we never …", who is
 responsible for what, which system does what. The rules ask for these to be written when they are
-said. Whatever was said and is not yet in `context/rules.md` under "Principles" or "About this
-project", propose now: at most three lines, in one question, each with its date and occasion.
+said. Whatever was said and is not yet written down, propose now, a rule for "Principles" in
+`context/rules.md` and a fact for `context/facts.md` (or for "About this project" in the rules
+file, where the rules of the project name that as the place for facts): at most three lines, in one question, each with its date and occasion.
 Write the ones the user says yes to, at the bottom of the section. If there are none, skip this
 without a word.
 
@@ -140,7 +190,7 @@ principle is a rule for everything that follows, whatever the subject. Whatever 
 in `decisions.md`, in the rules or on the Focus line of the project state is not proposed a
 second time for another place.
 
-**An open item with a date or an owner.** If the project has a work list and the item is not on
+**Something to do later, with or without a date.** If the project has a work list and the item is not on
 it yet, offer once to put it there, and add it after a yes with the `todo-add` procedure. Do it
 here, before the state is updated and before the commit, so the state can name the item by its
 number and the commit carries the list. An item on the list that this session moved forward
@@ -208,14 +258,41 @@ touch belong to someone else's work: leave them, and say in one line that they a
 **Only if the folder of the context is a git repository.** Many are not, and that is a legitimate way to use
 this. If there is no repository, say so once and do not raise it again in later sessions.
 
-**Push only if the rules say `push-at-close: yes`.** If the push fails or the branch has
+**Then push, if the repository has a remote, unless the rules say `push-at-close: no`.** A
+rules file whose `rules-version` is below 6 pushes only where it says `push-at-close: yes`.
+Other devices find this session only once it is pushed. If the push fails or the branch has
 diverged, say so plainly rather than working around it. With `no`, say in the report that the
 commit is local.
+
+**Never push to a repository that anyone can read.** Before the push, take the address of the
+remote, bring it into the form `https://<host>/<owner>/<repository>.git`, and ask the host
+for it without any login:
+
+```bash
+curl -sS -m 5 -o /dev/null -w '%{http_code}' "https://<host>/<owner>/<repository>.git/info/refs?service=git-upload-pack"
+```
+
+`200` means anyone can read it without a login: do not push, whatever the setting says, and say
+in the report: "Not pushed: the repository your context lies in can be read by anyone. Set it
+to private at <host>; the commit is on this device." `401`, `403` or `404` means it is not
+open to everyone: push. Anything else, or a remote that is no web address, could not be
+checked: push, and say in the report in one line that it could not be checked whether the
+repository is private.
 
 **If the tool you run in refuses the push** (a sandbox without network, or an approval check
 that will not send a private repository, as Codex does), do not look for another way. The commit
 stays local. Say so in the report, with the reason the tool gave and the one command the person
 can run themselves: `git push`.
+
+**Then note what this device has seen.** If you can write to the person's home folder, set the
+line of this context in `.context-loop/seen.md` there to the time now and the commit the
+repository stands at after this commit (`-` without git), in the form
+`<full path of the place> | <YYYY-MM-DD HH:MM> | <commit>`. Create the file if it is not there;
+change no other line. The next Without git the line carries the checksum over the rules
+file and the signatures, made now, as `/session-start` describes. If the pull at the beginning
+of this close was refused, leave the note as it is: what waits on the remote is still not on
+this device, and the next start has to name it. The next `/session-start` on
+this device then reports what others added, and not this session. Where the home folder cannot be reached, skip this without a word.
 
 ## Step 7: Report
 

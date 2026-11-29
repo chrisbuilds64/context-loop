@@ -32,7 +32,7 @@ behind, and that folder is the pack. Then check:
 
     ls /path/to/your/project/.claude/skills
 
-You should see twelve: session-start, session-end, observe, todo, todo-add,
+You should see thirteen: session-start, session-end, session-import, observe, todo, todo-add,
 todo-done, where, reclaim, manual, security-audit, doc-audit and new-agent.
 
 

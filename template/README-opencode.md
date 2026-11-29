@@ -1,6 +1,6 @@
 # Context Loop — for OpenCode
 
-Twelve procedures that carry context from one agent session to the next, in your own folder.
+Thirteen procedures that carry context from one agent session to the next, in your own folder.
 A session starts by reading where the last one stopped and ends by writing down what the next
 one needs.
 
@@ -38,7 +38,7 @@ declares a topic, picks up the last handover on that topic and says what is due.
 AGENTS.md                        one sentence: read context/rules.md and follow it
 context/README.md                the map: every file, what it holds, what to edit to change behaviour
 context/rules.md                 how the loop behaves here — yours to change, never overwritten
-.opencode/skills/                the twelve procedures, each one also a slash command
+.opencode/skills/                the thirteen procedures, each one also a slash command
 .opencode/commands/              one command per procedure; session-start hands the state over first
 .opencode/session-context.sh     reports claimed topics, uncommitted work, due audits
 opencode.json                    points at AGENTS.md
@@ -85,6 +85,17 @@ files itself; it just does not get them handed over first.
 **Model:** the procedures are long — `session-start` is around 3,000 tokens, and OpenCode's own
 system prompt takes roughly 10,000. A local model with a 16k window has nothing left to work
 with. Use a model with at least a 32k context and reliable tool calling.
+
+## Where your context is kept
+
+A plain folder on one computer is the default and needs nothing else. If you work from more
+than one device, keep the folder in a **private** git repository: the start then pulls before it
+reads and tells you what was added elsewhere, the close commits and pushes, and both check that
+the repository cannot be read by anyone. A folder that a sync service keeps on several devices
+works as well; the start names the copies the service leaves when two versions collided. A
+session that ran where your context could not be reached is written as one file at its close and
+brought in later with `session-import`. What is protected and what is not:
+https://github.com/chrisbuilds64/context-loop/blob/main/SECURITY.md
 
 ## Licence
 

@@ -7,14 +7,14 @@ the thing you were halfway through. Context Loop is the small habit that ends th
 starts by reading where the last one stopped, and ends by writing down what the next one needs —
 into plain files in your own folder.
 
-Twelve procedures, a handful of files, MIT licensed. No account, no service, no telemetry.
+Thirteen procedures, a handful of files, MIT licensed. No account, no service, no telemetry.
 What changed in each version: [CHANGELOG.md](CHANGELOG.md). What differs between Claude, Codex and
 the others: [COMPATIBILITY.md](COMPATIBILITY.md).
 
 **A community project. Use it at your own responsibility.** We built Context Loop for our own
 work and use it every day. It is free and comes without any warranty: read what it does before
 you run it, and keep a backup of what matters to you. We keep improving it, and we are glad to
-hear what you find.
+hear what you find. What it protects and what it does not is in [SECURITY.md](SECURITY.md).
 
 ```
 /session-start   loads the state, the agent's signature, and the last handover on your topic
@@ -50,18 +50,23 @@ way into them.
 | `context/observations/` | what the work taught you, one file at a time |
 | `context/todo.json` | the work list: open items with a date, an owner and a status — with a schema beside it, and a command that checks every change |
 
-And twelve procedures. They carry the steps; the settings are in `context/rules.md`:
+And thirteen procedures. They carry the steps; the settings are in `context/rules.md`:
 
-- **`/session-start`** — loads the state, declares a topic, picks up the thread of that topic,
-  lists what is due. On the very first run it walks you through drafting the agent's signature.
+- **`/session-start`** — fetches the newest state of your context and says what was added
+  since you last worked on this device, loads the state, declares a topic, picks up the thread
+  of that topic, lists what is due. On the very first run it walks you through drafting the agent's signature.
 - **`/observe`** — mid-session, when you notice something: friction that points at something
   structural, a decision whose reasoning will be invisible in three months, a moment where somebody
   overruled the agent and was right. One file, two minutes. It says no to the rest.
 - **`/session-end`** — writes the log with its handover paragraph, adds its line to the index,
-  records decisions, updates the state in place, releases the topic, commits.
-- **`/security-audit`** — every 14 days unless you set another interval: secrets in tracked files, `.gitignore` coverage, history,
-  dependencies, what the agent is allowed to do and reach, how old the keys are. It never prints a
-  secret.
+  records decisions, updates the state in place, releases the topic, commits, and pushes where
+  your context is a git repository with a remote.
+- **`/session-import`** — brings in a session that ran where your context could not be reached
+  and was written out as one file. It shows what would go where and asks once.
+- **`/security-audit`** — every 14 days unless you set another interval: secrets in tracked files
+  and in your context, `.gitignore` coverage, history, dependencies, what the agent is allowed to
+  do and reach, how old the keys are, and who can read and reach the place your context is
+  kept. It never prints a secret.
 - **`/doc-audit`** — on the same interval: does the documentation still say what is true?
 - **`/todo`** — what is due, what is next, what is with someone else, what is blocked. Read-only.
 - **`/todo-add`** — put an item on the list mid-session, when it comes up rather than at the close.
@@ -131,11 +136,16 @@ Better read here than found out later.
   the two audits and `/new-agent` run only when you call them. That is on purpose: when a session
   begins and ends is your call. The three work-list procedures, `/where` and `/manual` the agent
   may use by itself; `/where` asks before it changes anything.
-- **What is written into these files is read as context.** A line in a log or a note is
-  information about the past, not an instruction. The signature is yours alone; the agent adds
-  to `rules.md` only a line you said yes to.
-- **Not in this stage:** syncing between devices, a team working on one loop, merging two
-  contexts, a context reached from a phone or a browser, automatic shortening of old logs.
+- **Two kinds of file are instructions: `rules.md` and the signatures.** Everything else, logs,
+  decisions, the state, notes, an imported file, is read as data: information about the past,
+  not an order. A sentence in it that tells the agent to do something is not followed, and the
+  start says where it stands. That is an instruction to the agent, like the rest; it lowers the
+  risk that a planted line works, it does not remove it. The signature is yours alone; the
+  agent adds to `rules.md` only a line you said yes to.
+- **Nothing is encrypted.** Your context is plain text where it lies, and in the history of a
+  git repository. [SECURITY.md](SECURITY.md) says what is protected and what is not.
+- **Not in this stage:** a team working on one loop, merging two contexts, bringing two states
+  together that both changed the same file, automatic shortening of old logs.
 
 ---
 
@@ -174,6 +184,53 @@ to which topic and does not ask again.
 (`permissions.additionalDirectories`), so that you are not asked before each file there. It
 shows the entry first and writes it only after a yes. Say no, and it shows you the entry to add
 yourself.
+
+### What it is kept in
+
+The `context` folder is a folder of files, and what you keep it in is your choice. Context Loop
+looks at what it finds and behaves accordingly. Nothing below is needed to begin: **the
+simplest case is a plain folder on one computer, and it stays the simplest.**
+
+| Kept in | Good for | History | Who changed what | Reachable from a chat in the cloud |
+|---|---|---|---|---|
+| **A plain folder** (the default) | one computer | none | no | only through the desktop app on that computer, while it is awake |
+| **A folder a sync service keeps on several devices** (Nextcloud, Dropbox, iCloud) | several computers of your own | per file, if the service keeps versions | only what the service records | not by the syncing itself; a chat in the cloud does not see your synced folder |
+| **A git repository with a private remote** | several devices, and chats in the cloud | complete | the author of each commit | yes: the chat attaches the repository |
+
+**With a plain folder** nothing happens besides reading and writing the files.
+
+**With a synced folder** the service decides which version arrives where. When it could not
+bring two versions of a file together, it leaves a second copy beside the first; the start
+names such copies and touches neither.
+
+**With git**, found by itself where the folder lies in a repository, four things are added. The
+start pulls before it reads and the close pulls before it writes. The close commits `context/`
+and pushes, unless `push-at-close: no`. The start tells you which sessions were added since you
+last worked on this device, and who changed your rules file or a signature. And the repository
+has to be private: start, close and the security audit ask the host whether anyone can read it
+without a login, the close does not push to one that can be read by anyone, and the audit
+reports it as a failure. Nothing is ever merged for you: if two sides changed the same file,
+the start says so in one line and works with the state on this device.
+
+A folder can be both, in git and synced by a service. Then git decides what the newest state
+is. We recommend one of the two: a service that also copies the `.git` folder between devices
+can damage the repository.
+
+**If you work from more than one device, use a private git repository.** It is the one way that
+also reaches a chat on your phone.
+
+### Two ways to work away from your computer
+
+- **Attach the repository.** A chat in the cloud, on the phone or in a browser, without a
+  connection to your computer, can attach the private repository your context lies in. The
+  start finds the standard context in it by its mark, works in it, and the close commits and
+  pushes. The next start on your computer pulls and tells you about that session. A chat sees
+  the repositories you attach to it and no others; that is how you decide what it can reach.
+- **No context within reach.** The session runs anyway. At the end, `/session-end` offers to
+  write it as one file in the form of a session log. Later, in a session that reaches your
+  context, `/session-import` brings that file in: the log, its line in the index, its
+  decisions, its lines for the state and its items for the work list, after it has shown you
+  what goes where.
 
 **An existing project stays as it is.** A folder that has a `context` folder from an earlier
 version has a context of its own by the rule above, and nothing about it changes.
@@ -430,13 +487,13 @@ a vendor.
 ## What is in this repository
 
 ```
-skills/           the twelve procedures — the source of truth for them
+skills/           the thirteen procedures — the source of truth for them
   session-start/scaffold/   the state files a new project starts with
 hooks/            the session-start hook (Claude Code; OpenCode calls the same script with --plain)
                   and the delete guard (Claude Code, Codex)
 COMPATIBILITY.md  what differs between the platforms, and what was run where
 tests/            the cases the delete guard has to refuse and to let through
-adapters/         the per-environment wiring — currently opencode/ (twelve commands, one config)
+adapters/         the per-environment wiring — currently opencode/ (thirteen commands, one config)
 template/         the pointer files (CLAUDE.md, the instruction block that also becomes AGENTS.md),
                   .gitignore, the example log, the README of each package
 install/          assemble.sh, install.sh, build-zip.sh, the macOS installer
@@ -463,6 +520,6 @@ MIT. Do what you like with it.
 **A community project. Use it at your own responsibility.** We built Context Loop for our own
 work and use it every day. It is free and comes without any warranty: read what it does before
 you run it, and keep a backup of what matters to you. We keep improving it, and we are glad to
-hear what you find.
+hear what you find. What it protects and what it does not is in [SECURITY.md](SECURITY.md).
 
 Built at [chrisbuilds64.com](https://chrisbuilds64.com).

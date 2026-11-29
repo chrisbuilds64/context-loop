@@ -1,6 +1,6 @@
 ---
 name: security-audit
-description: Run a basic security audit of this repository — secrets in tracked files, .gitignore coverage, files that should never have been committed, dependency vulnerabilities, agent permission rules, MCP servers and the age of every API key. Writes a dated audit file with numbered findings. Run every 14 days; the session hook says when it is due.
+description: Run a basic security audit of this repository and of your context — secrets in tracked files and in the context folder, .gitignore coverage, files that should never have been committed, dependency vulnerabilities, agent permission rules, MCP servers, the age of every API key, and who can read and reach the place your context is kept. Writes a dated audit file with numbered findings. Run every 14 days; the session hook says when it is due.
 disable-model-invocation: true
 argument-hint: "[optional: quick | full]"
 ---
@@ -57,6 +57,21 @@ git ls-files -z | xargs -0 grep -nIE \
 
 Anything that is a real value is FAIL, regardless of whether the repository is private.
 A private repository is one leaked token away from public.
+
+**And in the context folder, whatever it is.** The command above sees only files that git
+tracks in the working folder. A context can lie outside it, and it need not be a git
+repository at all. So scan the folder of the context directly as well, with the same pattern:
+
+```bash
+grep -rnIE \
+  '(sk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{30,}|xox[baprs]-[A-Za-z0-9-]{10,}|-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY|(api[_-]?key|secret|token|password)\s*[:=]\s*["'"'"'][^"'"'"']{8,})' \
+  "<place>/context" 2>/dev/null | grep -v -E '(example|sample|placeholder|your[_-]|xxx|<.*>)' | cut -d: -f1,2
+```
+
+The `cut` at the end keeps file and line and drops the content. A session log is where a key
+lands when somebody pastes an error message into a chat. A hit is FAIL, and the detail names
+the file and the line. Where `grep` is missing, search the files with what the system has; if
+you cannot, this half is NOT CHECKED.
 
 ### 1.2 Files that should never be tracked
 
@@ -147,13 +162,71 @@ No `.mcp.json`: PASS.
 - File missing or only the example rows: WARN. Ask for the list of keys the project uses and
   fill it in with the person — names and dates, never values.
 - Any key with **Last rotated** more than 90 days ago: finding, severity MEDIUM, action
-  "rotate". A key that was ever in a tracked file or in the history (1.1, 1.4): rotate now,
-  regardless of age.
+  "rotate". A key that was ever in a tracked file, in the context folder or in the history
+  (1.1, 1.4): rotate now, regardless of age.
 - Keys that are in the environment or in `.env` but not in the inventory: list them by name
   and add them. An unlisted key is an unrotated key.
 
 Rotation is the measure that works after the leak you did not notice. It is cheap and boring,
 and it is the one nobody does without a date next to it.
+
+### 1.10 Who can read the place your context is kept
+
+A context holds decisions, state and notes. Where it is kept must not be open to everyone.
+
+**A git repository with a remote.** Bring the address of the remote into the form
+`https://<host>/<owner>/<repository>.git` and ask the host for it without any login:
+
+```bash
+curl -sS -m 5 -o /dev/null -w '%{http_code}' "https://<host>/<owner>/<repository>.git/info/refs?service=git-upload-pack"
+```
+
+- `200`: anyone can read it. **FAIL**, severity CRITICAL: "set the repository to private".
+- `401`, `403` or `404`: not open to everyone. PASS.
+- Anything else, no network, or a remote that is no web address: **NOT CHECKED**, with the
+  reason. Never PASS for a check that did not run.
+
+If the working folder is a different repository from the one the context lies in, this check is
+about the context's repository. A public repository for code is a legitimate thing; a public
+repository that holds a `context` folder is not.
+
+**A plain folder, or a folder a sync service keeps on several devices.** You cannot see who it
+is shared with. Ask the person, once, these three, and record the answers in the detail column:
+
+1. Is this folder, or a folder above it, shared with anyone, or reachable through a public link?
+2. Which service keeps it on other devices, if any, and on which devices?
+3. Does anyone else have a login to that service's account?
+
+A share or a public link nobody can account for is FAIL. Answers given: PASS, with "as stated
+by <name>". No answer: NOT CHECKED.
+
+### 1.11 Who and what can reach it
+
+Private is the precondition, not the protection: whoever has access reads everything. For a
+git repository on GitHub, where `gh` is installed and logged in:
+
+```bash
+gh api repos/<owner>/<repository>/collaborators --jq '.[] | .login + " (" + .role_name + ")"'
+gh api repos/<owner>/<repository>/keys --jq '.[] | .title + (if .read_only then " (read)" else " (write)" end)'
+```
+
+- **Collaborators** and **deploy keys**: list each by name. Every one must be accountable: who
+  it is, what for. One that the person cannot account for is FAIL, severity HIGH.
+- **Apps and integrations with access** cannot be listed this way. Ask the person to look at
+  the repository's settings (on GitHub: Settings → Integrations → GitHub Apps) and name what is
+  there. Named and accounted for: PASS, "as stated". Not looked at: NOT CHECKED.
+- **Tokens.** Every token that reaches this repository (in a tool, a cloud session, a server)
+  stands in `context/key-inventory.md` by name, never by value. One that is missing there is a
+  finding under 1.8.
+
+On another host, or without `gh`: ask the person for the three lists, record what they state,
+and mark what nobody looked at as NOT CHECKED.
+
+Put this recommendation into the report once, under the result, if any token or key reaches the
+repository: "Give each tool a token of its own, limited to this one repository, with an expiry
+date; read-only where a tool only reads."
+
+For a plain or synced folder the answers under 1.10 are the access review; do not ask twice.
 
 ### 1.9 The project's own checks
 
@@ -162,7 +235,7 @@ the audits, under "Your own checks in the security audit" (in the project's lang
 meaning). If the section or the list is not there, or it says `(none yet)`, skip this without a
 word.
 
-Run each line, in order, after the checks above:
+Run each line, in order, after all the numbered checks, 1.10 and 1.11 included (the own checks keep the number 1.9 because reports name them by it):
 
 - A line is either the check itself, in a sentence or a command, or the name of a file that
   describes one or several checks. Read that file and follow it.
@@ -196,8 +269,8 @@ is, what to do.
 
 | Severity | Means |
 |---|---|
-| CRITICAL | a real secret in the repository or its history |
-| HIGH | a file that should never be tracked, an unaccounted MCP server, an allow-all rule |
+| CRITICAL | a real secret in the repository, its history or the context; a context in a repository anyone can read |
+| HIGH | a file that should never be tracked, an unaccounted MCP server, an allow-all rule, access to the context's repository nobody can account for |
 | MEDIUM | a dependency with a known vulnerability, a missing `.gitignore` entry |
 | LOW | rules that carry details that belong elsewhere, hygiene |
 
@@ -225,6 +298,8 @@ Create `context/audits/<YYYY-MM-DD>_security-audit.md`:
 | 1.6 Agent permissions | | <n> rules |
 | 1.7 MCP servers | | |
 | 1.8 Key age | | <n> keys, oldest <days>d |
+| 1.10 Who can read the context | PASS/FAIL/NOT CHECKED | <host and repository, or "plain folder, as stated by …"> |
+| 1.11 Who and what can reach it | PASS/FAIL/NOT CHECKED | <n> collaborators, <n> deploy keys, apps: <stated / not looked at> |
 | 1.9 <each own check, by its name> | | |
 
 ## Resolved since last audit

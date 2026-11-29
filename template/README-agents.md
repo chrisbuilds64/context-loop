@@ -36,7 +36,7 @@ AGENTS.md            one paragraph: read context/rules.md, the procedures are in
 context/README.md    the map: every file, what it holds, what to edit to change behaviour
 context/rules.md     how the loop behaves here — yours to change
 context/             the state: what is being worked on, what happened, what was decided
-loop/                the twelve procedures the agent follows — read them, they are plain text
+loop/                the thirteen procedures the agent follows — read them, they are plain text
 loop/scaffold/       the starting files, kept so an older project can be brought up to date
 example-session-log.md     what a good session log looks like
 ```
@@ -51,3 +51,14 @@ github.com/chrisbuilds64/context-loop
 ---
 
 MIT licence. Do what you like with it.
+
+## Where your context is kept
+
+A plain folder on one computer is the default and needs nothing else. If you work from more
+than one device, keep the folder in a **private** git repository: the start then pulls before it
+reads and tells you what was added elsewhere, the close commits and pushes, and both check that
+the repository cannot be read by anyone. A folder that a sync service keeps on several devices
+works as well; the start names the copies the service leaves when two versions collided. A
+session that ran where your context could not be reached is written as one file at its close and
+brought in later with `session-import`. What is protected and what is not:
+https://github.com/chrisbuilds64/context-loop/blob/main/SECURITY.md

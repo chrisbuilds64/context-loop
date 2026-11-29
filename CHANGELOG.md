@@ -16,7 +16,65 @@ hear what you find.
 
 ---
 
-## 1.7.0 — 2026-11-29
+## 1.8.0 — 2026-11-29
+
+**Your context from every device: the start knows the newest state, the close pushes, and
+Context Loop checks who can read the place your context is kept.**
+
+This version also carries what was built as 1.7.0, which was never published on its own; its
+entry follows below.
+
+- **New: the start fetches before it reads, and says what is new.** If you work from more than
+  one device, the last session may have happened somewhere else. Where your context is a git
+  repository with a remote, `/session-start` now pulls before it reads a single file, and
+  `/session-end` pulls before it writes. Then the start tells you in a few lines which sessions
+  were added since you last worked on this device, and whether your rules file or a signature
+  was changed, by whom and when. Each device keeps a small note of what it saw last, in
+  `.context-loop/seen.md` in your home folder; it holds a path, a time and a commit or a
+  checksum, nothing of the content. Nothing is merged for you: if the two sides do not fit
+  together by themselves, the start says so in one line, names what is waiting, and works with
+  the state on this device.
+- **Changed: the close pushes.** After its commit, `/session-end` now pushes where your context
+  is a git repository with a remote, so your other devices find the session. `push-at-close: no`
+  in your rules file turns it off. If you already use Context Loop, your setting stays as it
+  is, and the next start asks once whether to switch it on.
+- **New: the repository of your context has to be private, and that is checked.** The start,
+  the close and the security audit ask the host, without any login, whether anyone can read the
+  repository. If so, the start says it first, the close does not push, and the audit reports a
+  failure. It works for GitHub, GitLab, Codeberg and other hosts that speak git over https.
+  Where the host cannot be asked, the audit says "not checked".
+- **New: only the rules file and the signatures are instructions.** Everything else in your
+  context, logs, decisions, the state, notes, is read as data. A sentence in it that reads like
+  an order to the agent is named at the start and not followed. If you already use Context
+  Loop, the next start adds that one point to your rules file and says so. This is an
+  instruction to the agent, not a lock.
+- **New: `/session-import`.** A session that ran where your context could not be reached, on a
+  phone, in a chat without a folder, in another tool, need not be lost. `/session-end` offers to
+  write it as one file, and `/session-import` brings that file into your context later: it
+  shows what would go where, asks once, and then adds the log, its line in the index, the
+  decisions, the state and the work-list items. The file is read as data.
+- **New in the security audit.** It scans your context folder for keys and passwords also when
+  it lies outside the folder you work in or is no git repository. It checks who can read the
+  place your context is kept, and goes through with you who and what has access to it:
+  collaborators, deploy keys, apps, tokens, or for a plain or synced folder the shares.
+- **A synced folder.** Where your context lies in a folder that Nextcloud, Dropbox or a similar
+  service keeps on several devices, the start names the second copies the service leaves when
+  it could not bring two versions together. Without git, the start notices by a checksum that
+  your rules file or a signature changed.
+- **New: `SECURITY.md`.** What Context Loop protects, how firmly, and what it does not: nothing
+  is encrypted, git forgets nothing, your model provider sees what is loaded.
+- **Two ways to work away from your computer, written down.** A chat in the cloud can attach
+  the private repository your context lies in, work in it and close with commit and push. And
+  where no context is within reach, the session is written as a file and imported later. The
+  README describes both under "Where your context lives", together with the three ways a
+  context can be kept: a plain folder, a synced folder, a git repository. A plain folder stays
+  the default and needs nothing else.
+- **Thirteen procedures** in place of twelve.
+- **Not there:** the Claude app and a chat in the cloud have no place for the note of what a
+  device saw last. They fetch the newest state and do not say what is new. An open session on
+  another device is not visible until it is closed.
+
+## 1.7.0 — 2026-11-29, published as part of 1.8.0
 
 **Your tool's memory comes home, the agent cannot delete your context, and a list of what
 differs between the platforms.**

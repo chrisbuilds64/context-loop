@@ -66,7 +66,7 @@ case "$MODE" in
   cp "$ROOT/template/README-app.md" "$OUT/README.md"
 
   COUNT=$(find "$OUT/loop" -maxdepth 1 -name '*.md' | wc -l | tr -d ' ')
-  [ "$COUNT" = "12" ] || { echo "assemble: expected 12 procedures, found $COUNT" >&2; exit 1; }
+  [ "$COUNT" = "13" ] || { echo "assemble: expected 13 procedures, found $COUNT" >&2; exit 1; }
   ;;
 
 --agents)
@@ -85,7 +85,7 @@ case "$MODE" in
   cp "$ROOT/template/README-agents.md" "$OUT/README.md"
 
   COUNT=$(find "$OUT/loop" -maxdepth 1 -name '*.md' | wc -l | tr -d ' ')
-  [ "$COUNT" = "12" ] || { echo "assemble: expected 12 procedures, found $COUNT" >&2; exit 1; }
+  [ "$COUNT" = "13" ] || { echo "assemble: expected 13 procedures, found $COUNT" >&2; exit 1; }
   ;;
 
 --opencode)
@@ -104,9 +104,9 @@ case "$MODE" in
   chmod +x "$OUT/.opencode/session-context.sh"
 
   COUNT=$(ls -1 "$OUT/.opencode/skills" | wc -l | tr -d ' ')
-  [ "$COUNT" = "12" ] || { echo "assemble: expected 12 skills, found $COUNT" >&2; exit 1; }
+  [ "$COUNT" = "13" ] || { echo "assemble: expected 13 skills, found $COUNT" >&2; exit 1; }
   CMDS=$(ls -1 "$OUT/.opencode/commands" | wc -l | tr -d ' ')
-  [ "$CMDS" = "12" ] || { echo "assemble: expected 12 commands, found $CMDS" >&2; exit 1; }
+  [ "$CMDS" = "13" ] || { echo "assemble: expected 13 commands, found $CMDS" >&2; exit 1; }
   ;;
 
 *)
@@ -123,7 +123,7 @@ case "$MODE" in
   chmod +x "$OUT/.claude/hooks/session-context.sh" "$OUT/.claude/hooks/delete-guard.sh"
 
   COUNT=$(ls -1 "$OUT/.claude/skills" | wc -l | tr -d ' ')
-  [ "$COUNT" = "12" ] || { echo "assemble: expected 12 skills, found $COUNT" >&2; exit 1; }
+  [ "$COUNT" = "13" ] || { echo "assemble: expected 13 skills, found $COUNT" >&2; exit 1; }
   ;;
 esac
 

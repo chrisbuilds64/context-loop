@@ -1,6 +1,6 @@
 # Context Loop
 
-Twelve procedures and a handful of files that carry context from one agent session to the next —
+Thirteen procedures and a handful of files that carry context from one agent session to the next —
 in your own folder, not in a vendor's memory.
 
 This is the package for **Claude Code**, installed as files.
@@ -47,7 +47,7 @@ invisible in Finder and in most file managers.** Select-all and drag will copy t
 and silently leave the skills and the hooks behind. You get a folder that looks complete, and
 `/session-start` does not exist.
 
-Use the installer, which checks afterwards that all twelve procedures arrived. If you would rather
+Use the installer, which checks afterwards that all thirteen procedures arrived. If you would rather
 do it yourself, the trailing dot is what matters:
 
 ```bash
@@ -60,7 +60,7 @@ Then check:
 ls /path/to/your/project/.claude/skills
 ```
 
-You should see twelve: `session-start`, `session-end`, `observe`, `todo`, `todo-add`, `todo-done`,
+You should see thirteen: `session-start`, `session-end`, `session-import`, `observe`, `todo`, `todo-add`, `todo-done`,
 `where`, `reclaim`, `manual`, `security-audit`, `doc-audit` and `new-agent`.
 
 ### If the skills do not show up
@@ -80,6 +80,7 @@ context/rules.md               how the loop behaves here — yours to change, ne
 .claude/skills/todo-add/       put an item on the list, mid-session
 .claude/skills/todo-done/      close an item
 .claude/skills/where/          which context applies and where it lies; switch, or set up a separate one
+.claude/skills/session-import/ bring in a session that was written as a file, away from your context
 .claude/skills/reclaim/        show what a tool has kept about you, bring it into your files, leave a pointer
 .claude/skills/manual/         the version and every command, or the page of one command
 .claude/skills/new-agent/      define a second agent, when one stance is not enough
@@ -179,6 +180,17 @@ have passed.
 
 Both write a dated file to `context/audits/`. The session hook reports the age of the newest
 one, so the cadence does not depend on anyone remembering.
+
+## Where your context is kept
+
+A plain folder on one computer is the default and needs nothing else. If you work from more
+than one device, keep the folder in a **private** git repository: the start then pulls before it
+reads and tells you what was added elsewhere, the close commits and pushes, and both check that
+the repository cannot be read by anyone. A folder that a sync service keeps on several devices
+works as well; the start names the copies the service leaves when two versions collided. A
+session that ran where your context could not be reached is written as one file at its close and
+brought in later with `session-import`. What is protected and what is not:
+https://github.com/chrisbuilds64/context-loop/blob/main/SECURITY.md
 
 ## Why files
 
