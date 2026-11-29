@@ -77,7 +77,7 @@ field names in the head of a session log are never translated.
 
 **Fetch the newest state before you write.** While this session ran, another device may have
 closed one. If the folder of the context lies in a git repository whose branch follows one on a
-remote, run `git -C <place> pull --ff-only` once, before the first file is written. If it
+remote, run `git -C <place>/context pull --ff-only` once, before the first file is written. If it
 brought something, say in one line that a newer state arrived, and read every file again before
 you change it, as this procedure asks anyway. If it refuses or cannot reach the remote, say so
 in one line with the reason and carry on: no merge, no rebase, no stash. The commit of this

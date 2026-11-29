@@ -152,7 +152,10 @@ This part fetches, compares and reports. Whatever does not go through by itself 
 line, and the start carries on with what is there.
 
 **`<place>` is the folder that holds `context/`,** as everywhere in this procedure, and it is
-what the note below names. What you say here is said in the language of the context: read the
+what the note below names. **Every git command of this part runs inside the context folder
+itself, `git -C <place>/context …`.** The `context` folder can be a link into another
+repository, or lie in a folder that is no repository while it is one itself; asked from inside,
+git answers for the repository the context really lies in. What you say here is said in the language of the context: read the
 one line `language:` in `context/rules.md` for it. That line is the only thing of the context
 this part reads before the fetch.
 
@@ -161,12 +164,12 @@ this part reads before the fetch.
 What can be done depends on where the context is kept. Find out which of the three it is:
 
 - **A git repository with a remote.** The folder of the context lies in a repository
-  (`git -C <place> rev-parse --show-toplevel` answers) and its branch follows one on a remote
-  (`git -C <place> rev-parse --abbrev-ref @{u}` answers). Then run, once, and give it no more
+  (`git -C <place>/context rev-parse --show-toplevel` answers) and its branch follows one on a remote
+  (`git -C <place>/context rev-parse --abbrev-ref @{u}` answers). Then run, once, and give it no more
   than about twenty seconds:
 
   ```bash
-  git -C <place> pull --ff-only
+  git -C <place>/context pull --ff-only
   ```
 
   - It says the branch is up to date: say nothing.
@@ -183,7 +186,7 @@ What can be done depends on where the context is kept. Find out which of the thr
 
   **Then look once who can read it.** A context holds what a person would not publish: their
   decisions, their state, their notes. The repository it lies in has to be private. Take the
-  address of the remote (`git -C <place> remote get-url <remote>`), bring it into the form
+  address of the remote (`git -C <place>/context remote get-url <remote>`), bring it into the form
   `https://<host>/<owner>/<repository>.git` (an address like `git@host:owner/repo.git` names
   the same three parts), and ask the host for it without any login, with five seconds at most:
 
@@ -228,7 +231,7 @@ their user folder), one line per context:
 ```
 
 The time is when this device last looked, the commit is the one the repository of the context
-stood at then (`git -C <place> rev-parse HEAD`). Without git there is no history to ask, so
+stood at then (`git -C <place>/context rev-parse HEAD`). Without git there is no history to ask, so
 the line carries a fourth part: one SHA-256 over `context/rules.md` followed by every signature
 under `context/agents/` in the order of their names, made with whatever this system has
 (`shasum -a 256`, `sha256sum`, `Get-FileHash`), for example
@@ -241,7 +244,7 @@ anyway.
 **No line for this context yet:** this device sees it for the first time. Say nothing, and
 write the line as described at the end of this point. One exception: if the pull was refused,
 the person still has to hear what waits on the remote. Then compare from the commit the two
-sides have in common (`git -C <place> merge-base HEAD @{u}`) as described below, and write the
+sides have in common (`git -C <place>/context merge-base HEAD @{u}`) as described below, and write the
 line with the commit this device stands at.
 
 **With a line, in a git repository.** Compare the commit in the line with the newest state you
@@ -253,16 +256,16 @@ it does not know the commit in the line (the repository was set up anew), treat 
 missing.
 
 ```bash
-git -C <place> diff --name-status <commit>..<HEAD or @{u}> -- context/
+git -C <place>/context diff --name-status <commit>..<HEAD or @{u}> -- .
 ```
 
 For a session that is on the remote and not on this device, its log and its index line are read
-from there: `git -C <place> show @{u}:context/session-index.md`.
+from there: `git -C <place>/context show @{u}:./session-index.md`.
 
 - Every **added** file under `session-logs/` is a session that this device has not seen. Read
   its line in `context/session-index.md`; if it has none yet, the head of the log.
 - A change to `rules.md`, or to a signature under `agents/`, is named as well, with who made it
-  and when: `git -C <place> log --format='%an, %ad' --date=short <commit>..<HEAD or @{u}> -- <file>`.
+  and when: `git -C <place>/context log --format='%an, %ad' --date=short <commit>..<HEAD or @{u}> -- <file>`.
   The first line it prints is the latest change; name that one, and if there were more, say how
   many ("changed 3 times, last on <date> by <name>"). These two are the files that tell an
   agent how to behave; the person should know when they changed without them.
@@ -1168,7 +1171,7 @@ sentence, open that one as well, and pick up the thread from there.
 that session is the newest one, and its handover is the thread; what is said above about a log
 on this device that has no handover does not apply then. Read its log from the remote,
 without changing anything on this device
-(`git -C <place> show @{u}:context/session-logs/<file>`), and begin from it. Say one line
+(`git -C <place>/context show @{u}:./session-logs/<file>`), and begin from it. Say one line
 before: "The last session on <topic> is not on this device yet; I read its handover from the
 remote."
 
