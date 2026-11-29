@@ -27,7 +27,8 @@ Then, in OpenCode:
 /session-start
 ```
 
-The first run asks about five things and writes the agent's signature. Every run after that
+The first run asks one thing, where your context should live, and starts you with a standard
+agent; `/new-agent` tailors it when you want to. Every run after that
 declares a topic, picks up the last handover on that topic and says what is due.
 
 **If the commands do not show up:** OpenCode reads skills and config at startup. Restart it.

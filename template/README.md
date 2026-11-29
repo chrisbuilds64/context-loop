@@ -108,10 +108,10 @@ example-session-log.md         what a good log looks like — an example, not yo
 
 Run `/session-start`.
 
-The first time, it says what is about to happen and then asks about five things, one at a time,
-each in a small dialog — what you want to do with an agent here, what it should be called and
-how it should think, and what you do not want from it. It shows a summary, asks whether to
-draft, and only then writes the agent's signature and carries straight on.
+The first time, it starts you with a standard agent and carries straight on. When you want an
+agent that fits you, `/new-agent` asks about five things, one at a time, each in a small dialog
+(what you want to do with it, what it should be called and how it should think, and what you do
+not want from it), shows a summary and only then writes the agent's signature.
 
 Every session after that begins with one dialog: which topic this session is about. The topic
 is what picks the agent, what the log is filed under, and what decides which handover the

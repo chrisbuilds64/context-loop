@@ -30,6 +30,7 @@ install instructions.
 | | Claude Code | Claude apps (Cowork) | Codex | OpenCode |
 |---|---|---|---|---|
 | **How you call a procedure** | `/context-loop:session-start`, with the plugin's name in front | `/session-start` | `$session-start`. Type `$` and they are listed as `context-loop:session-start`. A slash does not find them | `/session-start` |
+| **The first run** (1.9.0: one question, where the context lives; a standard agent, no questions about it) | *Run with fresh agents, not with a person* | *Not run* | *Not run* | *Not run* |
 | **Questions with options** | a small dialog | a small dialog | plain text, one question at a time | plain text |
 | **Finding your context** | the working folder, then the list in your home folder (`.context-loop/contexts.md`) | the folders added to the chat; the standard context is found by its mark, so its folder has to be added | as Claude Code | as Claude Code |
 | **State before the first word** (open sessions, uncommitted work, a due audit) | the session-start hook reports it | no hook; `/session-start` works it out from the files | the same hook, once you have trusted the plugin's hooks (see below); otherwise `$session-start` works it out | the `/session-start` command embeds the report, in the terminal interface, not in `opencode run` |

@@ -216,7 +216,9 @@ Read `context/PROJECT-STATE.md` again now. Then change it in place, as the rules
   new that came up, each line beginning with its topic in square brackets. An item that is on the
   work list is named with its number: `[website] WRK-03 server side of the contact form`;
 - the "Done" section: add this session, and keep as many entries of each topic as the rules name;
-- the Focus line only if the user said the focus has changed.
+- the Focus line only if the user said the focus has changed. One exception: while it still
+  holds the placeholder of the starting files, write it now, in one line, from what this
+  session was about.
 
 Leave every line of another topic exactly as it is. If a line of another topic looks wrong or
 out of date, say so in the report; do not correct it here.
@@ -293,6 +295,32 @@ file and the signatures, made now, as `/session-start` describes. If the pull at
 of this close was refused, leave the note as it is: what waits on the remote is still not on
 this device, and the next start has to name it. The next `/session-start` on
 this device then reports what others added, and not this session. Where the home folder cannot be reached, skip this without a word.
+
+## Step 6b: At the first close, once: the pointer for this tool
+
+**Trigger:** this is the first session this context has closed: `context/session-index.md` held
+no line of a session before the one added in Step 3a. At every later close, skip this step
+entirely and never mention it. A first run asks nothing about this, so that the first session
+starts with one question; here is where it is offered.
+
+A session that begins with `/session-start` finds the context. One that does not, in this tool
+or another, knows nothing of it unless the tool's own instruction file says so. That file is
+`CLAUDE.md` for Claude Code and `AGENTS.md` for Codex, OpenCode and others; `context/pointer.md`
+holds the text for it, the same for every tool. Take the first case that applies:
+
+- **The working folder is the person's and has neither file:** ask once, yes or no: "Shall I
+  put a short note into this folder, as two small files named `CLAUDE.md` and `AGENTS.md`? It
+  tells every session here where your files are, also one that does not begin with
+  `/session-start`." On yes, write both files with the text between the two lines of
+  `context/pointer.md`, and the context in for `<context>`: the full path of the `context`
+  folder, or just `context/` when it lies in this folder. On no, say where the text is.
+- **One of the files is there and holds more than a pointer to Context Loop:** do not touch it.
+  Say one line: "This folder has a `<file>` of its own. `/reclaim` shows what is in it, brings
+  it into your files and leaves the pointer."
+- **A file is there and already points to Context Loop:** say nothing.
+- **You cannot write to a folder of the person's, or you are in an app that keeps project
+  instructions instead of a file:** say one line: "So that every chat in this project finds
+  your files, paste the text from `context/pointer.md` into the project's instructions."
 
 ## Step 7: Report
 

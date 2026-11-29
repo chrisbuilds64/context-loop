@@ -91,8 +91,8 @@ Call: `session-start [topic]`.
 Does: finds your context (the folder's own, or your standard one), fetches its newest state
 and says what was added since you last worked on this device, loads the agent's signature
 and the state, asks for the topic if it is not clear, picks up where the last session on that
-topic stopped, lists what is due. On the very first run it asks where your context should live
-and sets up your agent.
+topic stopped, lists what is due. On the very first run it asks one thing, where your context
+should live, and starts you with a standard agent.
 Writes: notes the session as open; on the first run, the starting files.
 Starts: only when you call it.
 
@@ -161,10 +161,12 @@ Writes: `facts.md`, the rules, working notes, decisions, as you agreed; a copy u
 `context/reclaimed/`; the tool's own file only after a separate yes.
 Starts: only when you call it.
 
-**new-agent** — add a second agent.
+**new-agent** — tailor your agent, or add a second one.
 Call: `new-agent [what it is for]`.
-Does: asks two questions, drafts the new agent's signature and registers which topics it
-handles. It tells you when the new one would only be a copy of an agent you have.
+Does: while your agent still has the standard description, asks about five things and writes
+a signature that fits you. After that it adds a further agent: asks two questions, drafts its
+signature and registers which topics it handles, and tells you when the new one would only be
+a copy of an agent you have.
 Writes: the agent's folder and the list of agents.
 Starts: only when you call it.
 

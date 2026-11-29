@@ -54,7 +54,8 @@ And thirteen procedures. They carry the steps; the settings are in `context/rule
 
 - **`/session-start`** — fetches the newest state of your context and says what was added
   since you last worked on this device, loads the state, declares a topic, picks up the thread
-  of that topic, lists what is due. On the very first run it walks you through drafting the agent's signature.
+  of that topic, lists what is due. The very first run asks one thing, where your context should
+  live, and starts you with a standard agent; `/new-agent` tailors it when you want to.
 - **`/observe`** — mid-session, when you notice something: friction that points at something
   structural, a decision whose reasoning will be invisible in three months, a moment where somebody
   overruled the agent and was right. One file, two minutes. It says no to the rest.
@@ -345,7 +346,7 @@ still created per project by the first `/session-start`.
 
 Two things are specific to OpenCode: the state block at the top of `/session-start` is produced by
 an embedded shell call, which runs in the terminal interface but not in `opencode run`; and the
-procedures need a model with a real context window — `session-start` is around 3,000 tokens and
+procedures need a model with a real context window — `session-start` is around 12,000 tokens and
 OpenCode's own system prompt takes roughly 10,000, so a 16k local model has nothing left.
 
 ### In Codex
@@ -504,7 +505,9 @@ the user's folder that an update never overwrites; `context/README.md` is the ma
 Both start in the scaffold.
 
 The scaffold sits inside the skill on purpose: `session-start` creates the state on a first run,
-and a skill can reliably read its own directory and nothing above it. Everything the packages
+and a skill can reliably read its own directory and nothing above it. For the same reason the
+procedure is three files: `SKILL.md` is what every start reads, `first-run.md` and `update.md`
+lie beside it and are read only when a context has to be set up or brought up to date. Everything the packages
 ship is assembled from there, so the starting files exist once.
 
 `install/assemble.sh` is the one place that knows how those pieces become an installed project —

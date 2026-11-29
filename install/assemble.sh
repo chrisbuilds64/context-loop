@@ -62,11 +62,13 @@ case "$MODE" in
   # "scaffold/ beside this file" to bring an older project up to date, in every layout.
   cp -R "$ROOT/skills/session-start/scaffold" "$OUT/loop/scaffold"
   cp "$ROOT/skills/session-start/VERSION" "$OUT/loop/VERSION"
+  # session-start reads these two only when their case applies, from "beside this file".
+  cp "$ROOT/skills/session-start/first-run.md" "$ROOT/skills/session-start/update.md" "$OUT/loop/"
   cp "$ROOT/template/project-instructions.txt" "$OUT/"
   cp "$ROOT/template/README-app.md" "$OUT/README.md"
 
   COUNT=$(find "$OUT/loop" -maxdepth 1 -name '*.md' | wc -l | tr -d ' ')
-  [ "$COUNT" = "13" ] || { echo "assemble: expected 13 procedures, found $COUNT" >&2; exit 1; }
+  [ "$COUNT" = "15" ] || { echo "assemble: expected 13 procedures and the two parts of session-start, found $COUNT files" >&2; exit 1; }
   ;;
 
 --agents)
@@ -81,11 +83,13 @@ case "$MODE" in
   done
   cp -R "$ROOT/skills/session-start/scaffold" "$OUT/loop/scaffold"
   cp "$ROOT/skills/session-start/VERSION" "$OUT/loop/VERSION"
+  # session-start reads these two only when their case applies, from "beside this file".
+  cp "$ROOT/skills/session-start/first-run.md" "$ROOT/skills/session-start/update.md" "$OUT/loop/"
   cp "$ROOT/template/project-instructions.txt" "$OUT/AGENTS.md"
   cp "$ROOT/template/README-agents.md" "$OUT/README.md"
 
   COUNT=$(find "$OUT/loop" -maxdepth 1 -name '*.md' | wc -l | tr -d ' ')
-  [ "$COUNT" = "13" ] || { echo "assemble: expected 13 procedures, found $COUNT" >&2; exit 1; }
+  [ "$COUNT" = "15" ] || { echo "assemble: expected 13 procedures and the two parts of session-start, found $COUNT files" >&2; exit 1; }
   ;;
 
 --opencode)

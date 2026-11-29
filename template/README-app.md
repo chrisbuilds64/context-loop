@@ -36,7 +36,7 @@ next session has no handover to read — that is the surest way to break this.
 
 Then take the plugin instead of this package: in the app, **Plugins → Add → Add marketplace**,
 enter `chrisbuilds64/context-loop` and **Sync**; then search for **Context Loop** on the Plugins
-page and select **Add**. You get `/session-start` and the other eight as commands, in every
+page and select **Add**. You get `/session-start` and the other twelve as commands, in every
 project, and the first run creates the `context/` folder for you.
 This package exists for the case where you would rather not install anything at all.
 

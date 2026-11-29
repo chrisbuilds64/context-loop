@@ -16,6 +16,35 @@ hear what you find.
 
 ---
 
+## 1.9.0 — not published yet
+
+**The first session starts with one question, and every start reads less.**
+
+- **One question at the first run.** `/session-start` asks where your context should live and
+  then works. Until now it also asked five things about your agent, showed you a draft to
+  correct and asked about a pointer file: in the Claude app that came to twelve answers before
+  the first "Ready".
+- **Your agent starts with a standard description.** It says what it thinks, does not write
+  more than you asked for, and asks before anything final and before it changes anything
+  outside your folder. When you want one that fits you, `/new-agent` asks the five things and
+  writes it. Until you do, nothing is missing.
+- **No answer we recommend ends the start.** In the Claude app, with only your work folder
+  added, the recommended answer was to stop, make a folder and begin again. Now the recommended
+  answer there is "in this folder": it works right away. The one place for everything is still
+  on offer.
+- **"I already have a context" is the first answer in the Claude app**, in the same question,
+  instead of a question of its own before it.
+- **The pointer for `CLAUDE.md` and `AGENTS.md` is offered at your first close**, not in the
+  first run.
+- **The start procedure is split in three.** What every start reads is now about half as long.
+  Setting up a context and bringing an older one up to date lie in two files beside it and are
+  read only when needed. Nothing about an existing context changes: no new setting, no question
+  about your rules file.
+
+Not run with a person yet in any tool.
+
+---
+
 ## 1.8.0 — 2026-11-29
 
 **Your context from every device: the start knows the newest state, the close pushes, and
