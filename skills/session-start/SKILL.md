@@ -741,10 +741,11 @@ them at every start is noise. So:
 - **An open session on the topic of this session:** ask, as described below. That is the one
   that can collide with what is about to happen.
 - **Open sessions on other topics:** do not ask. Name them in one line, after the questions:
-  "Still open: <topic> since <date>, <topic> since <date>. Say so if I should go through them."
+  "Still open: <topic> since <date, time>, <topic> since <date, time>. Say so if I should go
+  through them."
   If the person says so, now or later, handle each as described below. "After the questions"
   means: as the last thing in this step. With one such session, say "Still open: <topic> since
-  <date>. Say so if I should look at it.
+  <date, time>. Say so if I should look at it."
 - **If the rules of the project say to ask about every open session,** the rules win. A rules
   file from before version 4 says so; Step 0d has asked whether to change that.
 
@@ -799,7 +800,8 @@ Always ask; never close a session silently. First option, the usual case:
   - *No traces:* remove the row and say in one line that nothing followed that start. Do not
     write a log. A log built from a start alone describes work that never happened.
 - **It is still running somewhere else.** Leave the row alone and carry on. If it is the same
-  topic as this session, say once that two sessions now work on it.
+  topic as this session, the Ready line says that two sessions now work on it; do not say it
+  here as well.
 
 Put what will happen into the option text, so the person sees it before choosing.
 
