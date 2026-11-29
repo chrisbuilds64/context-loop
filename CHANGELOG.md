@@ -21,7 +21,8 @@ downloaded.
   says what is specific to Codex.
 - **The start asks only about an open session on the same topic.** Sessions that are open on
   other topics are named in one line. With one context for many folders, the question came at
-  every start in every folder.
+  every start in every folder. If you already use Context Loop, the next start asks once
+  which way you want it, because the line on this is in your own rules file.
 - **A forgotten folder in the Claude app is named.** If the start finds no context there, it
   says first that your `ContextLoop` folder may not be added to the chat, before it offers to
   set up a new one.

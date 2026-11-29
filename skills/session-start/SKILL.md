@@ -307,7 +307,29 @@ The rules file belongs to the user and an update never overwrites it. So ask, on
 words, with the AskUserQuestion tool where it exists. What you ask depends on the number their
 file carries.
 
+### Their file carries 3
+
+One thing is new, and it is a choice:
+
+> "Until now every start asked about every session that was still open, whatever it was about.
+> Context Loop can now ask only about an open session on the topic you are starting, and name
+> the others in one line. Which way do you want it?"
+
+Header `Open sessions`. Options: **Only the same topic** — "I change the one line on open
+sessions in your rules file." · **Every open session, as before** — "Your rules file keeps its
+text."
+
+Either way, set `rules-version` under Settings in `context/rules.md` to the new number, so the
+question is not asked again. **Only the same topic** — then also replace, in the section on the
+start of a session, the point about sessions that were never closed with the one from
+`scaffold/rules.md`, translated into the project's language. If that point is no longer the
+wording Context Loop shipped (they rewrote it, or added conditions of their own), show theirs
+and the new one and ask which stands. **As before** — change nothing else. Their line says to
+ask about every open session, and Step 3 goes by it.
+
 ### Their file carries 2
+
+Ask the question under "Their file carries 3" as well, after this one.
 
 One thing is new, and it is a choice, not a repair:
 
@@ -344,7 +366,8 @@ goes by; nobody has to remember the answer.
 > was written before that. Shall I bring it up to date? Your settings, your own steps and your
 > own rules stay as they are."
 
-On yes, work from `scaffold/rules.md` and change only this in `context/rules.md`:
+On yes, work from `scaffold/rules.md` and change only this in `context/rules.md`, and then ask
+the question under "Their file carries 3" as well:
 
 1. Under Settings, add the lines that are missing and set `rules-version` to the new number.
    Leave the values they set.
@@ -417,7 +440,8 @@ and so do the map and the README.
 of chat. It shows the question as a step, it always offers a free-text answer under "Other", and
 the person cannot mistake it for several questions at once. If the tool is not available in this
 environment, ask the same question in plain text, one per message, with the options as a short
-list and one more line: "Or say it in your own words."
+list and one more line: "Or say it in your own words." That holds for every question in this
+procedure that offers a choice, not only for these five; a plain yes or no needs no such line.
 
 Begin each question with its count, "1 of 5" to "5 of 5", so the person knows how far along
 they are. That count is the one numbering said aloud: one question per dialog, so that no second
@@ -511,7 +535,9 @@ memory of them, their personal preferences or standing instructions in this tool
 does not go into the signature by itself. The signature travels to other tools and other models,
 and what is in it has to be something the person said here. If something from there plainly
 belongs in it, leave it out of the draft and name it in the correction round, each as one line:
-"From your settings in this tool, not from your answers: <what>. Shall I add it?"
+"From your settings in this tool, not from your answers: <what>. Shall I add it?" Ask these
+first and wait for the answers; only then ask whether the signature is right. Such a preference
+does not decide how the file is written either: write it the way the template is written.
 
 **Then bring the rest into that language.** The language of the first answer is the language of
 this project. If it is not English:
@@ -635,7 +661,9 @@ Say nothing else about this step unless something was added.
 If the topic is already clear from the argument or the opening message, do not ask.
 
 **Right after the first run** (Step 0 has just drafted the signature in this conversation) the
-person has just said what the work is. Do not ask again. Take the topic from that answer, give
+person has just said what the work is. Do not ask again. If the context is not in the working
+folder, the folder names the topic, as described in the next paragraph, and the rest of this
+one does not apply. Otherwise take the topic from that answer, give
 it a short name, add it to `context/topics.md`, and say one line: "This session runs under the
 topic <name>. Say so if it should be called something else." That line is the one that names
 the new topic; do not say the name a second time below. If they do name another, use theirs:
@@ -651,14 +679,19 @@ context serves many folders, and a folder usually belongs to one topic. The file
   the other topic from now on.
 - It is not in the table: **ask for the topic, whatever else this step says.** A new folder is
   not assumed to belong to a topic that exists: the shortcut for exactly one topic in the list
-  does not apply here. Offer the name of the folder as the first option, then the topics used
-  most recently. Right after the first run, do not ask: take the name of the folder as the
-  topic, not the kind of work the person named. Then add the row, creating the file with a
-  heading and the table if it is not there, and say one line: "I will remember that the folder
+  does not apply here. The question is "Which topic does this folder belong to?" Offer a new
+  topic named after the folder as the first option ("<name>, a new topic named after this
+  folder"), then the topics used most recently. Right after the first run, do not ask: take the name of the folder as the
+  topic, not the kind of work the person named. Then add the row, creating the file if it is not
+  there (heading "Folders", one sentence: "Which folder belongs to which topic. A session started
+  in one of these folders takes its topic without asking.", and the table), and say one line.
+  This line also serves as the one that names a new topic; do not say the name a second time: "I will remember that the folder
   <name> belongs to <topic>. If this folder should have a context of its own, separate from
   everything else, say so." Right after the first run this line is the one that names the
-  topic; say it as an offer: "I call this topic <name>, after the folder. Keep it, or give it
-  another name: what you say is what it is called from now on."
+  topic; say it instead of the line above, as an offer, and carry on without
+  waiting for an answer: "I call this topic <name>, after the folder, and I will remember that
+  this folder belongs to it. Give it another name if you like: what you say is what it is called
+  from now on. If this folder should have a context of its own, say so."
 
 This applies only to a folder of the person's, and only when the standard context was found by
 the search, not chosen. A temporary workspace and the home folder get no row. A context that
@@ -709,8 +742,11 @@ them at every start is noise. So:
   that can collide with what is about to happen.
 - **Open sessions on other topics:** do not ask. Name them in one line, after the questions:
   "Still open: <topic> since <date>, <topic> since <date>. Say so if I should go through them."
-  If the person says so, now or later, handle each as described below.
-- **If the rules of the project say to ask about every open session,** the rules win.
+  If the person says so, now or later, handle each as described below. "After the questions"
+  means: as the last thing in this step. With one such session, say "Still open: <topic> since
+  <date>. Say so if I should look at it.
+- **If the rules of the project say to ask about every open session,** the rules win. A rules
+  file from before version 4 says so; Step 0d has asked whether to change that.
 
 **Say it in plain words.** No "claimed", no "slug", no "row". Say which session is still open,
 since when, and what it was about: "The session about <topic> from <date, time> was not closed."

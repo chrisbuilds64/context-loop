@@ -12,7 +12,7 @@ line at a time, and only after you said yes to that line.
 
 A few values that a script reads as well as the agent. Keep the form `name: value`, one per line.
 
-rules-version: 3
+rules-version: 4
 language: en
 audit-interval-days: 14
 done-sessions-kept: 2
@@ -66,8 +66,9 @@ The chat keeps the full conversation; the session log keeps what is worth carryi
 - Pick up the thread from the last session on this topic in two or three sentences. Begin with
   the sentence that session left, do not read it out. If there was none on this topic, say so.
 - List what is due, one line each. Name the date. Do not grade the delay.
-- If earlier sessions were never closed, say so and ask whether to close them. Always ask;
-  never close one silently.
+- If an earlier session on the topic of this session was never closed, say so and ask whether
+  to close it. Sessions that are open on other topics are named in one line and not asked
+  about. Never close one silently.
 - Do not propose a focus. What happens today is worked out in conversation.
 
 **Your own steps at the start.** Add them here as a list. The agent runs them after the context
