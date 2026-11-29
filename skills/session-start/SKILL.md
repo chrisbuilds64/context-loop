@@ -182,7 +182,9 @@ What can be done depends on where the context is kept. Find out which of the thr
     words, that this device is behind.
   - It cannot reach the remote (no network, no permission, a tool that keeps the shell
     offline): one line, "I could not check whether your context has a newer state elsewhere:
-    <reason>." Then carry on.
+    <reason>." Then carry on. What is new is then compared and said from the state on this
+    device, as described under 2, and the note is written as usual; only a refused pull leaves
+    the note as it is.
 
   **Then look once who can read it.** A context holds what a person would not publish: their
   decisions, their state, their notes. The repository it lies in has to be private. Take the
@@ -326,13 +328,14 @@ Header `Context`:
 
 > "I cannot find a Context Loop folder in this chat. Have you used Context Loop before?"
 
-- **Yes, I have one** — "Nothing is created. Add your Context Loop folder to this chat and send
-  `/session-start` again."
+- **Yes, I have one** — "Nothing is created. Add your Context Loop folder to this chat, or
+  attach the repository it lies in, and send `/session-start` again."
 - **No, this is my first time** — "I set it up with you now."
 
 On **yes**, say how: "Add the folder that holds your context to this chat (in the Claude app:
-+ → Add folder; it is usually named ContextLoop), then send `/session-start` again. I have
-created nothing." **The whole procedure ends here.** Create nothing, ask nothing further, start
++ → Add folder; it is usually named ContextLoop). If your computer is not at hand and your
+context is kept in a git repository, attach that repository to this chat instead: name it, and
+I attach it where this chat can. Then send `/session-start` again. I have created nothing." **The whole procedure ends here.** Create nothing, ask nothing further, start
 no session. On **no**, carry on with the question below. Where you can read the home folder and
 its list is empty or missing, do not ask this.
 
@@ -964,7 +967,9 @@ that harmless.
 
 List the files in `context/session-logs/` (not its `README.md`) and compare the names with the
 log files named in `context/session-index.md`. The line in the code block at the top of the index
-shows the format; it is not a session.
+shows the format; it is not a session. Only a line in the form the rules give (it begins with a
+date and a time and names a log file) is a session. Any other text in the file is a note, also
+when it names a file, and is compared with nothing.
 
 - **Every log has a line:** carry on and do not mention this step.
 - **A log has no line:** read the head of that log, the first lines down to the first `---`, and

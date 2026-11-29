@@ -288,7 +288,7 @@ can run themselves: `git push`.
 line of this context in `.context-loop/seen.md` there to the time now and the commit the
 repository stands at after this commit (`-` without git), in the form
 `<full path of the place> | <YYYY-MM-DD HH:MM> | <commit>`. Create the file if it is not there;
-change no other line. The next Without git the line carries the checksum over the rules
+change no other line. Without git the line carries the checksum over the rules
 file and the signatures, made now, as `/session-start` describes. If the pull at the beginning
 of this close was refused, leave the note as it is: what waits on the remote is still not on
 this device, and the next start has to name it. The next `/session-start` on

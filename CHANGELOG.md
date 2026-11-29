@@ -68,8 +68,12 @@ entry follows below.
   where no context is within reach, the session is written as a file and imported later. The
   README describes both under "Where your context lives", together with the three ways a
   context can be kept: a plain folder, a synced folder, a git repository. A plain folder stays
-  the default and needs nothing else.
+  the default and needs nothing else. A start that finds no context in a chat now names the first
+  way: attach the repository.
 - **Thirteen procedures** in place of twelve.
+- **Run with a person on 2026-11-29:** in VS Code with a network, in Codex without one, and from
+  a phone in the cloud with the repository attached. `COMPATIBILITY.md` says for each platform
+  what was run and what was not.
 - **Not there:** the Claude app and a chat in the cloud have no place for the note of what a
   device saw last. They fetch the newest state and do not say what is new. An open session on
   another device is not visible until it is closed.
