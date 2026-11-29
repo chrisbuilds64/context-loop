@@ -53,8 +53,10 @@ Then one line on what can be done next, only where it applies:
 - there are other contexts in the list: "To switch: `/where <name>`."
 
 Name the commands the way they are called in the tool you run in: `/context-loop:where` in
-Claude Code, `/where` in the Claude app and in OpenCode, `$where` in Codex. The form in which
-this procedure was called is the form to use.
+Claude Code, `/where` in the Claude app and in OpenCode, `$where` in Codex. If you cannot reach
+the person's home folder, you are in the Claude app: use `/where`, also when the call reached
+you with the plugin's name in front. Otherwise the form in which this procedure was called is
+the form to use.
 
 If there is none: "There is no context yet. `/session-start` sets one up and asks where it
 should live." Then stop. Do not set one up here.

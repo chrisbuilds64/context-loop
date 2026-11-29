@@ -7,8 +7,14 @@ the thing you were halfway through. Context Loop is the small habit that ends th
 starts by reading where the last one stopped, and ends by writing down what the next one needs —
 into plain files in your own folder.
 
-Eleven procedures, a handful of files, MIT licensed. No account, no service, no telemetry.
-What changed in each version: [CHANGELOG.md](CHANGELOG.md).
+Twelve procedures, a handful of files, MIT licensed. No account, no service, no telemetry.
+What changed in each version: [CHANGELOG.md](CHANGELOG.md). What differs between Claude, Codex and
+the others: [COMPATIBILITY.md](COMPATIBILITY.md).
+
+**A community project. Use it at your own responsibility.** We built Context Loop for our own
+work and use it every day. It is free and comes without any warranty: read what it does before
+you run it, and keep a backup of what matters to you. We keep improving it, and we are glad to
+hear what you find.
 
 ```
 /session-start   loads the state, the agent's signature, and the last handover on your topic
@@ -31,6 +37,8 @@ way into them.
 | `context/README.md` | the map: every file, what it holds, and what to edit to change the behaviour |
 | `context/rules.md` | how the loop behaves here, in plain text. Yours to change; an update never overwrites it |
 | `context/PROJECT-STATE.md` | what is being worked on right now, each line under its topic |
+| `context/facts.md` | what is true about the project and about you, read at every start |
+| `context/pointer.md` | the one short text every tool's own file carries: where your context is |
 | `context/session-logs/` | one short log per session, ending in a handover paragraph |
 | `context/session-index.md` | one line per session: when, which topics, what it did, keywords. The way into the history |
 | `context/topics.md` | the topics of the project, and the other words each has been called |
@@ -42,7 +50,7 @@ way into them.
 | `context/observations/` | what the work taught you, one file at a time |
 | `context/todo.json` | the work list: open items with a date, an owner and a status — with a schema beside it, and a command that checks every change |
 
-And eleven procedures. They carry the steps; the settings are in `context/rules.md`:
+And twelve procedures. They carry the steps; the settings are in `context/rules.md`:
 
 - **`/session-start`** — loads the state, declares a topic, picks up the thread of that topic,
   lists what is due. On the very first run it walks you through drafting the agent's signature.
@@ -60,6 +68,8 @@ And eleven procedures. They carry the steps; the settings are in `context/rules.
 - **`/todo-done`** — close an item, and see what that unblocks.
 - **`/where`** — which context a session uses and where it lies; switches, and gives a project a
   context of its own.
+- **`/reclaim`** — shows what a tool has kept about you in its own memory and instruction file,
+  brings it into your files entry by entry after your yes, and leaves a pointer behind.
 - **`/manual`** — the version you have and every command with one line; `/manual session-end`
   explains one of them.
 - **`/new-agent`** — for the day a piece of work needs a different stance than the agent you have.
@@ -102,7 +112,8 @@ Better read here than found out later.
 
 | | |
 |---|---|
-| **Checked by a program** | the work list (`todo.py` refuses a change that would break it) and the hook's three facts |
+| **Checked by a program** | the work list (`todo.py` refuses a change that would break it) and the session-start hook's three facts |
+| **Enforced** | one thing, in Claude Code and in Codex: a shell command that would delete the `context` folder or something in it is refused before it runs (see [About the two shell scripts](#about-the-two-shell-scripts)) |
 | **Instructed, not enforced** | everything else. The procedures and `rules.md` are text the agent follows. It usually does; nothing forces it to, and a weaker model follows less of it |
 
 - **No search by meaning.** The index finds words. A session about "billing" is not found by
@@ -300,8 +311,10 @@ Then open a new Codex session in your folder, in the terminal or in your editor,
   to push a private repository. The commit then stays local, the close says so, and you push
   yourself.
 
-The session-start hook is not wired up for Codex; `$session-start` works out the same report
-from the files.
+The two hooks run in Codex too, but only after you have trusted them there: Codex does not run
+a plugin's hooks unreviewed. Until then `$session-start` works out the start report from the
+files, and nothing but the instruction keeps the agent from deleting the context.
+[COMPATIBILITY.md](COMPATIBILITY.md) says what was run.
 
 ### In other tools that read AGENTS.md
 
@@ -325,7 +338,8 @@ plugin is not wanted or not possible. They are built from this repository by
   `/session-start`.
 - **`ContextLoop.zip`** — for Claude Code on macOS. Double-click the installer, or clone this repo
   and run `install/install.sh /path/to/your/project`. This is the only package that brings the
-  session-start hook, which puts the state in front of the agent before the first word.
+  two hooks: the one that puts the state in front of the agent before the first word, and the
+  one that refuses a command that would delete the context.
 
 Everything in all four is plain text you can read before you run anything.
 
@@ -333,6 +347,8 @@ Everything in all four is plain text you can read before you run anything.
 
 | Environment | Run | What |
 |---|---|---|
+| Claude Code, as a plugin, 1.7.0 | 2026-11-29 | the delete guard, on macOS: a delete outside the context went through, a delete inside it was refused |
+| Codex 0.171, as a plugin, 1.7.0 | 2026-11-29 | the delete guard, on macOS, non-interactive, installed from a local folder, with Codex's trust check for hooks switched off for the test: refused inside the context; without trust the hooks did not run |
 | Claude app, as a plugin, 1.6.0 | 2026-11-29 | single chats with two folders added: first run with the one place for everything, a second work folder on the same context, `/where`, `/manual`, an older project with a context of its own |
 | Codex, as a plugin, 1.6.0 | 2026-11-29 | in VS Code, on an existing context written by Claude Code: start, work, close. Installed from a local folder, not from the published repository; the first run was not made |
 | Claude Code in VS Code, as a plugin, 1.6.0 | 2026-11-26 | first question, the entry in the settings, switching the standard context |
@@ -349,35 +365,50 @@ questions were given in advance.*
 
 ## What runs where
 
-The loop is the same everywhere. Codex as a plugin calls the procedures with `$session-start`,
-has no hook output and no question dialogs, and assumes git; as files it works like the app
-column, with `AGENTS.md` in place of the project instructions. Five things differ, and it is better to know them before you
-rely on one:
+Two platforms are supported officially: **Claude** (Claude Code and the Claude apps) and
+**ChatGPT/Codex** (OpenAI). OpenCode works and is listed. The loop is the same everywhere; what
+differs is how you call a procedure, whether questions come as dialogs, how your context is
+found, what the hooks do, and what happens with git at the close.
 
-| | Claude Code | Claude apps (Cowork) | OpenCode |
-|---|---|---|---|
-| **How you call it** | `/context-loop:session-start` — plugin procedures are prefixed with the plugin name | `/session-start` — listed under its own name | `/session-start` — the eleven procedures ship with a command each |
-| **State before the first word** | The session-start hook reports claimed topics, uncommitted work and a due audit | No hook output. `/session-start` works it out from the files instead | The `/session-start` command embeds the same report — in the terminal interface, not in `opencode run` |
-| **git** | Assumed. `/session-end` commits; it pushes only if `push-at-close` in the rules says yes | Often no repository at all. The close says so once and carries on | Assumed, same as Claude Code |
-| **Where it lives** | Files in your project, or the plugin in your Claude Code config | The plugin on your account; the state files in the project's folder | Files in your project under `.opencode/`, or one global `skills.paths` entry |
-| **Model** | Claude | Claude | whatever you point it at — needs a 32k context and reliable tool calling |
+**[COMPATIBILITY.md](COMPATIBILITY.md) is the list:** one row per difference, one column per
+platform, and for each cell whether somebody ran it.
 
-Two things are the same and matter more: the `context/` folder has the identical shape in all
-three, and the procedures are the same text. **One project can be worked on from any of them** —
-terminal in the morning, app in the evening, one loop.
+### About the two shell scripts
 
-### About the shell script
+The plugin ships two executables, both hooks for Claude Code and Codex. The apps flag this as *"can run
+code without asking"*, and that warning is correct — so here is what they do.
 
-The plugin ships one executable: the session-start hook. The apps flag this as *"can run code
-without asking"*, and that warning is correct — so here is what it does. It reads three things
-and prints them as text for the agent: the rows in `context/session-active.md`, the number of
-uncommitted files from `git status`, and the date in the name of the newest file in
-`context/audits/`. It sends nothing anywhere, writes nothing, and never opens a file that could
-hold a secret. It also reads one number, the audit interval, from `context/rules.md`, and in a
-folder without a `context/` folder it does nothing at all: it never reads your standard context.
-What is in there is loaded only when you run `/session-start`. About fifty lines of shell and as
-many of comment, in `hooks/session-context.sh`, and worth reading before you install anything
-that can run code.
+**The session-start hook** (`hooks/session-context.sh`) reads three things and prints them as
+text for the agent: the rows in `context/session-active.md`, the number of uncommitted files
+from `git status`, and the date in the name of the newest file in `context/audits/`. It also
+reads one number, the audit interval, from `context/rules.md`, and in a folder without a
+`context/` folder it does nothing at all: it never reads your standard context. What is in
+there is loaded only when you run `/session-start`.
+
+**The delete guard** (`hooks/delete-guard.sh`) runs before every shell command the agent wants
+to run and reads the text of that command. If the command would delete a `context` folder,
+something in it, or a folder that holds it, the command does not run, and the agent is told why
+and told to leave the decision to you. It covers `rm`, `rmdir`, `unlink`, `shred`, `git rm`,
+`git clean`, `find … -delete` and moving something out of the context. It guards the `context`
+folder of the project and every context listed in `~/.context-loop/contexts.md`; it reads that
+list for the places and opens no file inside a context.
+
+What the guard is not:
+
+- **It is a guard against the plain accident, not a sandbox.** It reads the command as text. A
+  target hidden in a variable, behind `xargs` or inside a script passes.
+- **It guards deleting, not overwriting.** An edit that empties a file is not its business;
+  that is what the commit at the close is for.
+- **It works in Claude Code, and in Codex once you have trusted the plugin's hooks there.** The
+  Claude apps and OpenCode do not run it.
+- **It has no switch.** A guard the agent can turn off is an instruction again. If you want
+  something in your context deleted, run the command yourself.
+- **It was run on macOS.** On Windows it is not measured.
+
+Neither script sends anything anywhere or writes anything. Both are plain shell, with about as
+many lines of comment as of code, and worth reading before you install anything that can run
+code. `tests/delete-guard.sh` lists what the guard has to refuse and what it has to let
+through, and runs those cases.
 
 ---
 
@@ -399,10 +430,13 @@ a vendor.
 ## What is in this repository
 
 ```
-skills/           the eleven procedures — the source of truth for them
+skills/           the twelve procedures — the source of truth for them
   session-start/scaffold/   the state files a new project starts with
 hooks/            the session-start hook (Claude Code; OpenCode calls the same script with --plain)
-adapters/         the per-environment wiring — currently opencode/ (eleven commands, one config)
+                  and the delete guard (Claude Code, Codex)
+COMPATIBILITY.md  what differs between the platforms, and what was run where
+tests/            the cases the delete guard has to refuse and to let through
+adapters/         the per-environment wiring — currently opencode/ (twelve commands, one config)
 template/         the pointer files (CLAUDE.md, the instruction block that also becomes AGENTS.md),
                   .gitignore, the example log, the README of each package
 install/          assemble.sh, install.sh, build-zip.sh, the macOS installer
@@ -425,5 +459,10 @@ under `.claude/` for Claude Code, as plain files in `loop/` for the apps and for
 ## Licence
 
 MIT. Do what you like with it.
+
+**A community project. Use it at your own responsibility.** We built Context Loop for our own
+work and use it every day. It is free and comes without any warranty: read what it does before
+you run it, and keep a backup of what matters to you. We keep improving it, and we are glad to
+hear what you find.
 
 Built at [chrisbuilds64.com](https://chrisbuilds64.com).

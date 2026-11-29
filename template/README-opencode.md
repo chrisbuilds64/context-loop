@@ -1,8 +1,13 @@
 # Context Loop — for OpenCode
 
-Eleven procedures that carry context from one agent session to the next, in your own folder.
+Twelve procedures that carry context from one agent session to the next, in your own folder.
 A session starts by reading where the last one stopped and ends by writing down what the next
 one needs.
+
+**A community project. Use it at your own responsibility.** We built Context Loop for our own
+work and use it every day. It is free and comes without any warranty: read what it does before
+you run it, and keep a backup of what matters to you. We keep improving it, and we are glad to
+hear what you find.
 
 ---
 
@@ -33,7 +38,7 @@ declares a topic, picks up the last handover on that topic and says what is due.
 AGENTS.md                        one sentence: read context/rules.md and follow it
 context/README.md                the map: every file, what it holds, what to edit to change behaviour
 context/rules.md                 how the loop behaves here — yours to change, never overwritten
-.opencode/skills/                the eleven procedures, each one also a slash command
+.opencode/skills/                the twelve procedures, each one also a slash command
 .opencode/commands/              one command per procedure; session-start hands the state over first
 .opencode/session-context.sh     reports claimed topics, uncommitted work, due audits
 opencode.json                    points at AGENTS.md

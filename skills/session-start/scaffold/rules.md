@@ -5,14 +5,15 @@ How Context Loop behaves in this project. Plain text, and yours to change.
 The procedures read this file before they act. Where it says something different from a
 procedure, this file wins. An update of Context Loop never overwrites it.
 
-The agent writes into this file in two places only, "Principles" and "About this project", one
-line at a time, and only after you said yes to that line.
+The agent writes into this file in one place only, "Principles", one line at a time, and only
+after you said yes to that line. Facts about the project and about you have a file of their
+own, `facts.md`.
 
 ## Settings
 
 A few values that a script reads as well as the agent. Keep the form `name: value`, one per line.
 
-rules-version: 4
+rules-version: 5
 language: en
 audit-interval-days: 14
 done-sessions-kept: 2
@@ -86,6 +87,21 @@ is loaded.
 - After closing, say once that the next session is best started in a new chat.
 
 **Your own steps at the end.** Add them here as a list. The agent runs them before the commit.
+
+- (none yet)
+
+## The audits
+
+`security-audit` and `doc-audit` run on the interval set above. What they check is in their
+procedures. What only this project needs checked is listed here, and both audits run it after
+their own checks. A line is the check itself, or the name of a file that describes it; a line
+may also name further folders or repositories the audit should cover.
+
+**Your own checks in the security audit.**
+
+- (none yet)
+
+**Your own checks in the documentation audit.**
 
 - (none yet)
 
@@ -246,9 +262,10 @@ Append only, at the bottom. A decision that is reversed is a new entry that says
   choice, add the entry to `context/decisions.md` then and there, in the form above, and say so
   in one line. This is the loop's own file; do not ask first.
 - **A standing rule is written down when it is said.** When the user states how things are to be
-  done from now on, or a fact about the project that will still be true next month, propose it as
-  one line for "Principles" or "About this project" below. Write it after a yes, right then, not
-  at the close: a session that is never closed keeps what was written while it ran.
+  done from now on, propose it as one line for "Principles" below. When they state a fact about
+  the project or about themselves that will still be true next month, propose it as one line
+  for `context/facts.md`. Write it after a yes, right then, not at the close: a session that is
+  never closed keeps what was written while it ran.
 - **An open item with a date goes on the work list when it comes up.** If the project has a
   work list, offer once to add it (`todo-add`), then and there. Do not add it unasked, and do
   not keep it only in your head until the close.
@@ -266,10 +283,9 @@ a principle about commit messages applies to the commit at the close.
 
 ## About this project
 
-Facts that stay true for a while: what this project is, its systems, the people involved, the
-terms you use. One line each, with the date. Same way in as above.
-
-- (none yet)
+Facts that stay true for a while are in `context/facts.md`: what this project is, its systems,
+the people involved, the terms you use, and what holds about you. Every session reads that file
+at the start. The agent proposes a line, you say yes, it is added there.
 
 ## Your own rules
 

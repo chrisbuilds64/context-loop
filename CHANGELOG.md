@@ -9,6 +9,83 @@ file, `/session-start` asks once before it adds anything.
 The version you have is the one the plugin page shows. With the file packages it is the one you
 downloaded.
 
+**A community project. Use it at your own responsibility.** We built Context Loop for our own
+work and use it every day. It is free and comes without any warranty: read what it does before
+you run it, and keep a backup of what matters to you. We keep improving it, and we are glad to
+hear what you find.
+
+---
+
+## 1.7.0 — 2026-11-29
+
+**Your tool's memory comes home, the agent cannot delete your context, and a list of what
+differs between the platforms.**
+
+- **New: `/reclaim`.** Most tools keep something about you by now: a memory the tool writes by
+  itself, an instruction file that grew over months. Nobody quite knows what is in it, and the
+  next tool starts without it. `/reclaim` shows what the tool has kept, proposes for each entry
+  where it belongs in your own files, and moves it after your yes. A copy of the way it was is
+  kept under `context/reclaimed/`. At the end it asks, as a question of its own, whether the
+  tool should keep only a short pointer to your context. `/reclaim show` only lists and changes
+  nothing. In Claude Code and Codex it reads the files; in the Claude app and the ChatGPT app
+  it cannot, and you paste what the app remembers.
+- **New: `context/facts.md`.** What is true about your project and about you has a file of its
+  own, read at every start, in two sections. Until now facts were lines under "About this
+  project" in the rules file. If you already use Context Loop, the next start creates the file
+  and asks once whether to move your lines there.
+- **New: one pointer for every tool.** `context/pointer.md` holds the short text that
+  `CLAUDE.md`, `AGENTS.md` and an app's project instructions carry: where your context is, read
+  its rules and facts, keep nothing here. The first run offers to put it into your folder;
+  `/reclaim` leaves it where it empties a file.
+- **New: your own checks in the audits.** The rules file has a section "The audits" with two
+  lists, one for the security audit and one for the documentation audit. What you put there,
+  a sentence, a command or the name of a file that describes a check, both audits run after
+  their own checks. A line can also name further folders or repositories to cover. If you
+  already use Context Loop, the next start adds the empty section and says so.
+- **Twelve procedures** in place of eleven.
+
+- **New: the delete guard.** Until now everything in Context Loop was text the agent is asked
+  to follow. One thing is now enforced: a shell command that would delete your `context`
+  folder, something in it, or a folder that holds it does not run. The agent is told why and
+  told to leave it to you. It covers `rm`, `rmdir`, `unlink`, `shred`, `git rm`, `git clean`,
+  `find … -delete` and moving something out of the context, for the context of the project and
+  for your standard context.
+- **Where it works:** in Claude Code, and in Codex once you have trusted the plugin's hooks
+  there. Not in the Claude apps and not in OpenCode.
+- **What it is not:** a sandbox. It reads the command as text, so a target hidden in a variable
+  or a script passes, and it guards deleting, not overwriting. The README says so under "About
+  the two shell scripts".
+- **There is no switch for it.** If you want something in your context deleted, run the command
+  yourself.
+- **You get it with the update.** As a plugin there is nothing to do. With the file package for
+  Claude Code, run the installer again; if you keep your own `.claude/settings.json`, the
+  installer prints the lines to add.
+- **New: `COMPATIBILITY.md`.** Claude and ChatGPT/Codex are the two platforms supported
+  officially. The file lists, row by row, what differs between Claude Code, the Claude apps,
+  Codex and OpenCode, and for each cell whether somebody ran it. It replaces the table in the
+  README.
+- **Claude app: a forgotten folder no longer ends in a second context.** If the start finds no
+  context there, it first asks one thing, on its own: whether you have used Context Loop
+  before. On yes it tells you to add your folder and stops; nothing is created. And "one place
+  for everything" is never set up inside the folder you work in. Found in the test of 1.6.1:
+  the hint stood in the same message as the setup question, and the recommended answer made a
+  second standard context in the work folder.
+- **Claude app: commands are shown the way you type them there,** `/session-start` and not
+  `/context-loop:session-start`, in `/manual`, in `/where` and in the hints of the start.
+- **The work list: what blocks an item can be changed afterwards.** `todo.py set <ID>
+  --blocked-by ID,ID` sets it, `--blocked-by -` clears it. Until now it could only be given
+  when the item was created. Fixed along the way: a field that was taken away did not count as
+  a change and was not saved. The next start brings the tool up to date.
+- **A note on what this is,** in the README, here and in every package: a community project,
+  free, without warranty, used at your own responsibility.
+- **Not run yet:** `/reclaim` with a tool's real memory, in any tool. It was run by a fresh
+  agent against a made-up memory folder; we moved our own memory by hand, before the procedure
+  existed.
+- Run on macOS: in Claude Code and in Codex 0.171, a delete inside the context was refused and
+  the files were still there. In Codex this was a non-interactive run with the trust check for
+  hooks switched off; how Codex asks you to review the hooks we have not seen. Windows is not
+  measured.
+
 ---
 
 ## 1.6.1 — 2026-11-29

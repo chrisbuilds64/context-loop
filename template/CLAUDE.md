@@ -1,11 +1,11 @@
 # Project Instructions
 
-This project uses Context Loop. How it behaves is written in `context/rules.md`. Read that file
-at the start of every session and follow it. `context/README.md` is the map: every file the loop
-uses, what it holds, and what to edit to change the behaviour.
+This work runs on Context Loop. What applies here is not written in this file. It is in the
+context: `context/`.
 
-Start a session with `/session-start`. End it with `/session-end`.
+Before you work, read `context/rules.md` (how to work here) and `context/facts.md` (what is
+true about the project and the person). A session starts with `/session-start` and ends with
+`/session-end`; if no session was started, read the two files all the same.
 
-<This file is the only one that is specific to this tool, so keep it short. Your own conventions,
-build commands and working rules belong in `context/rules.md`, under "Your own rules", where
-every environment reads them.>
+Keep nothing in this file and nothing in your own memory. What should be remembered gets a
+line in the context: propose the line and say where it belongs. `context/README.md` is the map.

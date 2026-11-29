@@ -21,9 +21,20 @@ those.
 in Claude Code with the plugin's name in front (`/context-loop:session-start`), in the Claude app
 and in OpenCode by its own name (`/session-start`), in Codex with a dollar sign
 (`$session-start`; the list there shows it as `context-loop:session-start`), with the file
-packages as a word ("start", "close"). The form in which this procedure was called is the form
-to use for every command you name. Never send someone to a form from another tool. If you
+packages as a word ("start", "close"). Never send someone to a form from another tool. If you
 cannot tell, give the plain name without a sign in front.
+
+**Which tool you run in is decided like this, in this order.** The form in which the call
+reached you is not enough: the Claude app can hand it to you with the plugin's name in front,
+although the person typed `/session-start`.
+
+1. The procedure was called with a dollar sign, or you are Codex: the `$` form.
+2. You cannot reach the person's home folder: you work in a workspace made for this chat, and
+   the person's folders are the ones they added to it. That is the Claude app: the plain form,
+   `/session-start`, whatever form the call arrived in.
+3. You are Claude Code, in a terminal or an editor, and the procedures came as a plugin: the
+   form with the plugin's name in front.
+4. Otherwise the form in which this procedure was called.
 
 ## First: find the context
 
@@ -138,10 +149,21 @@ not. Do not improvise a structure — this skill ships one.
 
 **Where you cannot read the home folder** (the Claude app), "nothing found" has a second
 meaning: the person has a context, and its folder was not added to this chat. You cannot see
-which it is. So say this first, in two sentences, before the question: "I find no Context Loop
-folder in this chat. If you have set one up before, add that folder to this chat and run
-`/session-start` again; if this is your first time, carry on." Then ask. Where you can read the
-home folder and its list is empty or missing, do not say it.
+which it is. So settle that first, **in a question of its own, before anything about setting
+up.** A hint in the same message as the setup question is skipped: people answer the options.
+Header `Context`:
+
+> "I cannot find a Context Loop folder in this chat. Have you used Context Loop before?"
+
+- **Yes, I have one** — "Nothing is created. Add your Context Loop folder to this chat and send
+  `/session-start` again."
+- **No, this is my first time** — "I set it up with you now."
+
+On **yes**, say how: "Add the folder that holds your context to this chat (in the Claude app:
++ → Add folder; it is usually named ContextLoop), then send `/session-start` again. I have
+created nothing." **The whole procedure ends here.** Create nothing, ask nothing further, start
+no session. On **no**, carry on with the question below. Where you can read the home folder and
+its list is empty or missing, do not ask this.
 
 **First look at where you are, and at what you can reach.** Two things decide which answers you
 can offer.
@@ -164,9 +186,12 @@ can write to now:
 - **You can create a folder in the person's home folder** (a terminal, an editor): the place is
   a folder named `ContextLoop` there. Name it by its full path.
 - **You cannot** (the Claude app reaches only the folders that were added): the place has to be
-  one of the connected folders. A connected folder named `ContextLoop` is it; so is the working
-  folder if it holds nothing of the person's (case 2). If there is neither, the one place cannot
-  be set up in this chat.
+  a connected folder named `ContextLoop`, or one the person names for it under "Other". **You
+  never pick the folder they work in for it yourself,** also not when that folder is empty: a
+  standard context inside a work folder is found only from there, and the person ends up with
+  two. Only if the person says in their own words that this folder is meant for their context
+  and for nothing else, take it. If no such folder is connected, the one place cannot be set
+  up in this chat; the answer "set up in two steps" says how.
 
 **Then ask, before creating anything**, once, with the AskUserQuestion tool where it exists,
 header `Context`; without the tool, ask the same in plain text. Say first, in one sentence, what
@@ -185,15 +210,16 @@ Offer what can be done, in this order:
 - **Only in this folder** — when the working folder is the person's (case 2 or 3) and is not
   already the one place. "A `context` folder inside <name>. It applies only when you work in
   this folder and stays separate from everything else. The choice for a client's project."
-  When the one place cannot be set up in this chat, this option comes first and reads: "A
-  `context` folder inside <name>. It works right away, and it applies when you work in this
-  folder."
-- **I already have a context** — always offered, except when no folder of the person's can be
-  reached at all. "It lies in a folder from earlier work with Context Loop. You name the folder,
-  and it becomes your standard context. Nothing new is created."
+  When the one place cannot be set up in this chat, this option comes second, after "set up
+  in two steps", and reads: "A `context` folder inside <name>. It works right away. It applies
+  only when you work in this folder and is not your standard context."
 - **In one place, for everything — set up in two steps** — only when the one place cannot be
-  set up in this chat. Put it second, without "(recommended)": "It needs a folder of its own.
-  Nothing is created now; I tell you the two steps."
+  set up in this chat. Then it is the first option, with "(recommended)" after it: "It needs a
+  folder of its own, named ContextLoop. Nothing is created now; I tell you the two steps."
+- **I already have a context** — "It lies in a folder from earlier work with Context Loop. You
+  name the folder, and it becomes your standard context. Nothing new is created." Not offered
+  when no folder of the person's can be reached at all, and not when the person has just
+  answered that this is their first time.
 - **No folder of the person's at all** (case 1, and no place can be reached): say that first,
   "No folder of yours is connected to this chat. I am working in a temporary workspace, and
   what I write here will not be there in your next chat.", and offer **I add a folder first**
@@ -203,7 +229,10 @@ Offer what can be done, in this order:
 
 **What each answer does:**
 
-- **In one place, for everything.** Create the folder if it is not there. Create the state in
+- **In one place, for everything.** Where you cannot create a folder in the home folder, check
+  once more that the place is not the folder being worked in, unless the person named that
+  folder for it themselves; if it is, treat the answer as "set up in two steps". Create the
+  folder if it is not there. Create the state in
   it, as below. In its `context/rules.md`, add the line `default-context: yes` under Settings,
   below the other settings. If you can write to the home folder, create
   `.context-loop/contexts.md` there, with a first line that says what the file is ("Context
@@ -257,10 +286,18 @@ first used), and the folders `session-logs/`, `audits/` and `observations/`. The
 the work list is off until Context Loop is installed with its files.
 
 Then say one line: "Context Loop is set up in <the place, as a full path>: a `context` folder
-with the starting files." For the one place, add: "It is your standard context: a session in any folder
-uses it." Where you cannot reach the home folder, as in the Claude app, add instead: "It is
-your standard context: add this folder to any project or chat, and the sessions there use it." Then carry on with the steps that follow; in a context just created, 0b to 0e find
-nothing to do.
+with the starting files." In the Claude app, name the folder by its name; the path there is the
+app's own and means nothing to the person. What you add depends on the answer:
+
+- For the one place, where you can reach the home folder: "It is your standard context: a
+  session in any folder uses it."
+- For the one place, where you cannot, as in the Claude app: "It is your standard context: add
+  this folder to any project or chat, and the sessions there use it."
+- For "Only in this folder": "It applies when you work in this folder. It is not your standard
+  context."
+
+Then carry on with the steps that follow; in a context just created, 0b to 0e find nothing to
+do.
 
 ## Step 0b: State exists, but no rules file — add it
 
@@ -307,7 +344,48 @@ The rules file belongs to the user and an update never overwrites it. So ask, on
 words, with the AskUserQuestion tool where it exists. What you ask depends on the number their
 file carries.
 
+### Their file carries 4
+
+One thing is new:
+
+> "Context Loop now keeps facts about your project and about you in a file of their own,
+> `facts.md`, beside the rules. Until now they were lines under 'About this project' in your
+> rules file. Shall I move them there?"
+
+Header `Facts`. Options: **Yes, move them** — "The lines move word for word. Your rules file
+then says where the facts are." · **No, leave them in the rules file** — "Nothing moves. New
+facts go on being added to your rules file."
+
+Either way, set `rules-version` under Settings in `context/rules.md` to the new number. And
+either way, if their rules file has no section on the audits, add the section "The audits" from
+`scaffold/rules.md`, translated, in the place it has there: it is new, it holds two empty
+lists for checks of their own, and it changes nothing until they fill it. Say so in one line.
+
+**Yes** — then, working from `scaffold/rules.md` and translating what you add into the
+project's language:
+
+1. If `context/facts.md` is not there yet, copy it from `scaffold/` first. Move every line under
+   "About this project" in `context/rules.md` to the section "About this project" in
+   `context/facts.md`, word for word, with its date. If the section in the rules
+   file holds text of the person's own that is not a dated line, move it as it is.
+2. Replace the text of the section "About this project" in the rules file with the one from
+   the scaffold, which points to `facts.md`.
+3. In the opening lines of the rules file and in "How to work here", replace the sentences that
+   name "About this project" as the place for a fact with the ones from the scaffold. If such a
+   sentence is no longer the wording Context Loop shipped, show theirs and the new one and ask
+   which stands.
+
+**No** — change nothing else. Their rules file names itself as the place for facts, and "Written
+when it is said" goes by it. `context/facts.md` stays as an empty file they can begin to use.
+
+If their rules file holds no line under "About this project" (it still says `(none yet)`),
+there is nothing to move. Ask the shorter question instead, yes or no: "Context Loop now keeps
+facts about your project and about you in a file of their own, `facts.md`. Shall I change the
+three sentences in your rules file that name the old place?" On yes, do steps 2 and 3.
+
 ### Their file carries 3
+
+Ask the question under "Their file carries 4" as well, after this one.
 
 One thing is new, and it is a choice:
 
@@ -367,7 +445,7 @@ goes by; nobody has to remember the answer.
 > own rules stay as they are."
 
 On yes, work from `scaffold/rules.md` and change only this in `context/rules.md`, and then ask
-the question under "Their file carries 3" as well:
+the questions under "Their file carries 3" and "Their file carries 4" as well:
 
 1. Under Settings, add the lines that are missing and set `rules-version` to the new number.
    Leave the values they set.
@@ -391,15 +469,22 @@ decisions are recorded at the end of a session."
 
 If something was changed, say in one line what.
 
-## Step 0e: No index or no topic list yet — create them
+## Step 0e: A file of the standard is missing — create it
 
-**Trigger:** `context/session-index.md` or `context/topics.md` does not exist. If both are there,
-skip this step entirely and never mention it.
+**Trigger:** `context/session-index.md`, `context/topics.md`, `context/facts.md` or
+`context/pointer.md` does not exist. If all four are there, skip this step entirely and never
+mention it.
 
 Copy the missing file from `scaffold/`, beside this file; if there is no `scaffold/`, write it
-with the heading and the one line of format given in the rules. Do not fill it here: Step 1b
-does that from the session logs, and it is the same work whether one line is missing or all of
-them.
+with the heading and the one line of format given in the rules (`facts.md`: the two sections
+"About this project" and "About me", each with `(none yet)`; `pointer.md`: leave it out). Do
+not fill the index here: Step 1b does that from the session logs, and it is the same work
+whether one line is missing or all of them. In a project whose language is not English,
+translate the text and the headings of `facts.md` and `pointer.md` as the first run does.
+
+Say nothing about the index and the topic list. If `facts.md` was created here and Step 0d did
+not just speak about it, say one line: "New: `facts.md` holds what is true about your project
+and about you. `/reclaim` brings in what this tool has kept about you in its own memory."
 
 ## Step 0: First run — draft the signature
 
@@ -543,7 +628,8 @@ does not decide how the file is written either: write it the way the template is
 this project. If it is not English:
 
 1. In `context/rules.md`, set the `language:` line under Settings to its code (`de`, `fr`, `ja` …).
-2. Translate `context/rules.md` and `context/README.md` into that language, in place. Translate
+2. Translate `context/rules.md`, `context/README.md`, `context/facts.md` and
+   `context/pointer.md` into that language, in place. Translate
    the text and the headings, and inside the template blocks the section names, the labels and
    the placeholders. Keep every section; change no rule while translating it. These stay exactly
    as they are:
@@ -552,7 +638,7 @@ this project. If it is not English:
      `at-close`;
    - the six field names in the head of a session log (`Date`, `Closed`, `Agent`, `Topics`,
      `Summary`, `Keywords`);
-   - the marker `(none yet)`, wherever it stands;
+   - the marker `(none yet)`, wherever it stands, and the placeholder `<context>` in the pointer;
    - file and folder names, command names, and code in single backticks;
    - the names of parts of files that are not translated: "Working on now", "Next", "Done",
      "Blocked", "Debt" and "Focus" in the project state, "Also called" in the list of topics.
@@ -592,6 +678,30 @@ When they say it is right, say, in your own words, the thing that makes this wor
 you do not edit it. When the collaboration changes, they change it. An agent that can rewrite
 its own limits does not have any.
 
+### Then, once: the pointer for this tool
+
+A session that begins with `/session-start` finds the context. One that does not, in this tool
+or another, knows nothing of it unless the tool's own instruction file says so. That file is
+`CLAUDE.md` for Claude Code and `AGENTS.md` for Codex, OpenCode and others; `context/pointer.md`
+holds the text for it, the same for every tool.
+
+- **The working folder is the person's and has neither file:** ask once, yes or no: "Shall I
+  put a short pointer into this folder, as `CLAUDE.md` and `AGENTS.md`? It tells every session
+  here, in Claude and in Codex, where your files are, also one that does not begin with
+  `/session-start`." On yes, write both files with the text between the two lines of
+  `context/pointer.md`, and the context in for `<context>`: the full path of the `context`
+  folder, or just `context/` when it lies in this folder. On no, say where the text is.
+- **One of the files is there and holds more than a pointer to Context Loop:** do not touch it.
+  Say one line: "This folder has a `<file>` of its own. `/reclaim` shows what is in it, brings
+  it into your files and leaves the pointer."
+- **A file is there and already points to Context Loop:** say nothing.
+- **You cannot write to a folder of the person's, or you are in an app that keeps project
+  instructions instead of a file:** say one line: "So that every chat in this project finds
+  your files, paste the text from `context/pointer.md` into the project's instructions."
+
+Then one line, whichever case it was: "What this tool has remembered about you so far,
+`/reclaim` shows and brings into your files."
+
 Then carry straight on with Step 1 as a normal session start. Do not make them run the skill
 again.
 
@@ -609,10 +719,11 @@ Read these files. All of them, before anything else.
 1. `context/agents/agent-registry.md` — which agent handles which topic
 2. `context/agents/<agent>/<agent>-signature.md` — who you are in this session
 3. `context/agents/<agent>/working-notes.md` — what you have learned about working together
-4. `context/PROJECT-STATE.md` — what is being worked on now
-5. `context/topics.md` — the topics of this project and what else they have been called
-6. The last thirty lines of `context/session-index.md` — which sessions there were, newest last
-7. `context/session-active.md` — which topics are currently claimed
+4. `context/facts.md` — what is true about the project and the person
+5. `context/PROJECT-STATE.md` — what is being worked on now
+6. `context/topics.md` — the topics of this project and what else they have been called
+7. The last thirty lines of `context/session-index.md` — which sessions there were, newest last
+8. `context/session-active.md` — which topics are currently claimed
 
 No session log is read yet. Which one holds the thread depends on the topic, and that is settled
 in Step 2.
@@ -952,7 +1063,7 @@ says that should last is written the moment it is said, not at the close.
 |---|---|---|
 | a **decision** | a choice made once, about one thing: this supplier, this layout, this price, this way and not that way | `context/decisions.md` |
 | a **standing rule** | how every case of a kind is handled from now on: "every database change gets a migration file", "we never publish on a Friday". The words "from now on", "always", "every time" usually mark it | `context/rules.md`, "Principles" |
-| a **fact about the project** | true without anyone choosing it now: where something is, who is responsible, what a term means | `context/rules.md`, "About this project" |
+| a **fact** about the project or about the person | true without anyone choosing it now: where something is, who is responsible, what a term means, what the person's role is, how they like to work | `context/facts.md`, "About this project" or "About me" |
 | **something to do later** | "next I want to …", "we still need to …", with or without a date | the work list, after a yes (`todo-add`); in a project without one, a line under "Next" in `context/PROJECT-STATE.md`, beginning with the topic in square brackets |
 
 A sentence that holds two of them is split: "single page, because most visitors come by phone"
@@ -979,7 +1090,9 @@ while the session runs:
   not ask first.
 
 **A standing rule or a fact** is proposed then and there as the one line it would become, and
-written after a yes, at the bottom of its section in `context/rules.md`:
+written after a yes, at the bottom of its section: a rule in `context/rules.md`, a fact in
+`context/facts.md`. If the rules of the project name "About this project" in the rules file as
+the place for facts, the rules win and the fact goes there.
 
 ```
 - <YYYY-MM-DD> — <the rule> (<the occasion, if one was said>)

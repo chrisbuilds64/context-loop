@@ -21,13 +21,22 @@ person writes in; command names stay as they are.
   `context-loop:session-start`. A slash does not find them.
 - The file packages: a word instead ("start", "close").
 
-**The form in which this manual was called is the form to show.** Called as `/manual`, show
-`/session-start`; called as `/context-loop:manual`, show `/context-loop:session-start`; called
-with `$`, show `$session-start`. Put that sign and that prefix in front of every name in the
-list below and in the `Call` line of a page. If you cannot see how it was called, show the plain
-names, as they stand below, and add one line under the list: "Claude Code: `/context-loop:` in
-front · Claude app, OpenCode: `/` in front · Codex: `$` in front." Never show one tool's form
-to someone who is in another.
+**Decide which tool you run in, in this order, and show that tool's form.** The form in which
+the call reached you is not enough: the Claude app can hand it to you with the plugin's name in
+front, although the person typed `/manual`.
+
+1. Called with `$`, or you are Codex: show `$session-start`.
+2. You cannot reach the person's home folder: you work in a workspace made for this chat, with
+   or without folders the person added. That is the Claude app: show `/session-start`, whatever
+   form the call arrived in.
+3. You are Claude Code, in a terminal or an editor, and the procedures came as a plugin: show
+   `/context-loop:session-start`.
+4. Otherwise the form in which this manual was called.
+
+Put that sign and that prefix in front of every name in the list below and in the `Call` line
+of a page. If you cannot tell which tool it is, show the plain names, as they stand below, and
+add one line under the list: "Claude Code: `/context-loop:` in front · Claude app, OpenCode: `/`
+in front · Codex: `$` in front." Never show one tool's form to someone who is in another.
 
 ## The version
 
@@ -47,6 +56,7 @@ Context Loop <version>
   todo-add         put an item on the work list
   todo-done        close an item on the work list
   where            show which context applies and where it lies; switch; set up a separate one
+  reclaim          show what this tool has kept about you, and bring it into your own files
   new-agent        add a second agent with a different stance
   security-audit   check for secrets, permissions and old keys
   doc-audit        check that the files still say what is true
@@ -54,6 +64,8 @@ Context Loop <version>
 
   manual <command> explains one of them.
   What changed in each version: https://github.com/chrisbuilds64/context-loop/blob/main/CHANGELOG.md
+
+  A community project, free and without any warranty. Use it at your own responsibility.
 ```
 
 ## With the name of a command
@@ -126,6 +138,16 @@ separate from everything else.
 Writes: nothing when it shows; the list of your contexts when it switches the standard or sets
 one up.
 Starts: you, or the agent by itself; it asks before it changes anything.
+
+**reclaim** — bring home what a tool has kept about you.
+Call: `reclaim` · `reclaim show` · `reclaim <file or folder>`.
+Does: shows what this tool holds about you and your project in its own memory and instruction
+file, proposes for each entry where it belongs in your files, and moves it after your yes. A
+copy of the way it was is kept. At the end it asks whether the tool should keep only a short
+pointer to your context. With `show` it only lists and changes nothing.
+Writes: `facts.md`, the rules, working notes, decisions, as you agreed; a copy under
+`context/reclaimed/`; the tool's own file only after a separate yes.
+Starts: only when you call it.
 
 **new-agent** — add a second agent.
 Call: `new-agent [what it is for]`.

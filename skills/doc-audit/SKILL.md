@@ -177,6 +177,32 @@ Read the top-level README and CLAUDE.md side by side with `PROJECT-STATE.md`. Wh
 describe the same thing differently — a command, a directory, a status — that is a finding, and
 the one that matches the repository wins.
 
+### 2.5 The project's own checks
+
+The project may have checks of its own. They are listed in `context/rules.md`, in the section on
+the audits, under "Your own checks in the documentation audit" (in the project's language; match it by
+meaning). If the section or the list is not there, or it says `(none yet)`, skip this without a
+word.
+
+Run each line, in order, after the checks above:
+
+- A line is either the check itself, in a sentence or a command, or the name of a file that
+  describes one or several checks. Read that file and follow it.
+- A line may widen what is audited: further folders or repositories to run the checks above
+  in. Then run them there as well and name every folder under Scope.
+- Each own check gets its row in the result where it found something, named as the project names it, and a
+  finding from it is a row in the same table of findings, with its level.
+- A check that cannot be run here (a tool is missing, a server cannot be reached) is NOT
+  CHECKED, with the reason. It is never PASS.
+- An own check may say where its findings go besides the report, for example onto the work
+  list. Do that after the report is written.
+
+The project's own checks are the project's: do not judge whether one is needed, and do not drop
+one because it looks covered by a check above.
+
+In a quick audit, run only the own checks the project marks for it; if none is marked, run
+them all.
+
 ## Step 3: Classify
 
 | Level | Means |

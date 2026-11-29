@@ -16,6 +16,7 @@ There are three parts.
 | File | What it holds |
 |------|---------------|
 | `PROJECT-STATE.md` | what is being worked on now, each line under its topic |
+| `facts.md` | what is true about the project and about you, one line each. Read at every start |
 | `session-logs/` | one file per session, each ending in a handover |
 | `session-index.md` | one line per session: when, which topics, what it did, keywords. The way into the logs |
 | `topics.md` | the topics of this project, and the other words each has been called |
@@ -28,6 +29,8 @@ There are three parts.
 | `agents/<name>/<name>-signature.md` | who the agent is. Drafted from your answers on the first run, yours from then on; the agent reads it and does not edit it |
 | `agents/<name>/working-notes.md` | what the agent has learned about working here |
 | `agents/agent-registry.md` | which agent handles which topic |
+| `pointer.md` | the short text every tool's own file carries (`CLAUDE.md`, `AGENTS.md`, project instructions): where your context is, and nothing else |
+| `reclaimed/` | created by `/reclaim`: a copy of what a tool had kept about you, as it was before it moved into these files |
 | `folders.md` | only in a standard context: which folder you work in belongs to which topic. Created when it is first needed |
 
 ## Where this folder applies
@@ -54,9 +57,10 @@ A context is either **your standard context** or **the context of one project**.
 | what a session log contains | "What goes into a session log" |
 | what the project state contains | "What goes into the project state" |
 | a standing rule for this project | "Principles". The agent proposes a line, you say yes |
-| a fact the agent should always know | "About this project". Same way in |
+| a fact the agent should always know | not in `rules.md`: a line in `facts.md`. The agent proposes it, you say yes |
 | what the agent asks or lists at the start | "At the start of a session" |
 | something that should happen at every start or every close | "Your own steps" in those two sections |
+| something the audits should check for this project only | "The audits": a list of your own checks for each of the two |
 | how the agent works with you in general | "How to work here" and "Your own rules" |
 
 Who the agent is, how it thinks and what it should not do is not a rule. That is the signature,
@@ -77,7 +81,8 @@ and it is why the head of a log and the topic of a decision have to be filled in
 | File | Written by |
 |------|------------|
 | the signature | you. The first run drafts it from your answers; after that the agent reads it and never edits it |
-| `rules.md` | you. The agent adds a line under "Principles" or "About this project" only after your yes |
+| `rules.md` | you. The agent adds a line under "Principles" only after your yes |
+| `facts.md` | you and the agent: it proposes a line, you say yes. `/reclaim` adds what a tool had kept |
 | working notes | the agent, dated, about how you work together |
 | logs, index, decisions, state | the agent, at the close. You may correct any of them |
 | `todo.json` | the `todo` commands, which check every change |
@@ -95,8 +100,8 @@ needs.
 
 ## The procedures
 
-Eleven routines: `session-start`, `session-end`, `observe`, `todo`, `todo-add`, `todo-done`,
-`where`, `manual`, `security-audit`, `doc-audit`, `new-agent`. `manual` lists them with a line
+Twelve routines: `session-start`, `session-end`, `observe`, `todo`, `todo-add`, `todo-done`,
+`where`, `reclaim`, `manual`, `security-audit`, `doc-audit`, `new-agent`. `manual` lists them with a line
 each. Each is one text file. They carry the sequence of
 steps; the settings are in `rules.md`.
 

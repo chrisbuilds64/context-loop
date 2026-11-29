@@ -155,6 +155,29 @@ No `.mcp.json`: PASS.
 Rotation is the measure that works after the leak you did not notice. It is cheap and boring,
 and it is the one nobody does without a date next to it.
 
+### 1.9 The project's own checks
+
+The project may have checks of its own. They are listed in `context/rules.md`, in the section on
+the audits, under "Your own checks in the security audit" (in the project's language; match it by
+meaning). If the section or the list is not there, or it says `(none yet)`, skip this without a
+word.
+
+Run each line, in order, after the checks above:
+
+- A line is either the check itself, in a sentence or a command, or the name of a file that
+  describes one or several checks. Read that file and follow it.
+- A line may widen what is audited: further folders or repositories to run the checks above
+  in. Then run them there as well and name every folder under Scope.
+- Each own check gets its row in the result, with PASS, WARN, FAIL or NOT CHECKED, named as the project names it, and a
+  finding from it is numbered in the same SEC series.
+- A check that cannot be run here (a tool is missing, a server cannot be reached) is NOT
+  CHECKED, with the reason. It is never PASS.
+- An own check may say where its findings go besides the report, for example onto the work
+  list. Do that after the report is written.
+
+The project's own checks are the project's: do not judge whether one is needed, and do not drop
+one because it looks covered by a check above.
+
 ## Step 2: Carry forward
 
 For every finding still OPEN in the previous audit, re-run its check:
@@ -202,6 +225,7 @@ Create `context/audits/<YYYY-MM-DD>_security-audit.md`:
 | 1.6 Agent permissions | | <n> rules |
 | 1.7 MCP servers | | |
 | 1.8 Key age | | <n> keys, oldest <days>d |
+| 1.9 <each own check, by its name> | | |
 
 ## Resolved since last audit
 

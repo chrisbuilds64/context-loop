@@ -10,6 +10,7 @@ so a broken list cannot come into being in the first place.
   todo.py add    "Title" --cluster c [--status s] [--prio p] [--assignee a]
                  [--due YYYY-MM-DD] [--blocked-by ID,ID] [--source-kind k] [--source-ref r]
   todo.py set    ID [--status s] [--assignee a] [--prio p] [--due YYYY-MM-DD|-] [--title t]
+                 [--blocked-by ID,ID|-]
   todo.py done   ID [--date YYYY-MM-DD]
   todo.py values
   todo.py check
@@ -192,19 +193,26 @@ def cmd_set(a):
         t["title"] = a.title
     if a.due:
         t["due"] = None if a.due == "-" else real_date(a.due, "--due")
+    if a.blocked_by:
+        ids = [] if a.blocked_by == "-" else [x.strip().upper() for x in a.blocked_by.split(",") if x.strip()]
+        if ids:
+            t["blockedBy"] = ids
+        else:
+            t.pop("blockedBy", None)
     terminal = {e["id"] for e in doc["lov"]["statuses"] if e.get("terminal")}
     if t["status"] in terminal and not t.get("closed"):
         t["closed"] = TODAY
     if t["status"] not in terminal:
         t.pop("closed", None)
-    changed = [k for k in t if before.get(k) != t[k] and k != "updated"]
+    # Both sides, so that a field that was taken away counts as a change too.
+    changed = [k for k in {**before, **t} if before.get(k) != t.get(k) and k != "updated"]
     if not changed:
         print("nothing changed")
         return
     t["updated"] = TODAY
     save(doc)
     for k in changed:
-        print(f"  {t['id']}.{k}: {before.get(k)!r} → {t[k]!r}")
+        print(f"  {t['id']}.{k}: {before.get(k)!r} → {t.get(k)!r}")
 
 
 def cmd_done(a):
@@ -255,7 +263,7 @@ s.add_argument("--source-kind"); s.add_argument("--source-ref")
 
 s = sub.add_parser("set"); s.set_defaults(fn=cmd_set); s.add_argument("id")
 s.add_argument("--status"); s.add_argument("--assignee"); s.add_argument("--prio")
-s.add_argument("--due"); s.add_argument("--title")
+s.add_argument("--due"); s.add_argument("--title"); s.add_argument("--blocked-by")
 
 s = sub.add_parser("done"); s.set_defaults(fn=cmd_done)
 s.add_argument("id"); s.add_argument("--date")

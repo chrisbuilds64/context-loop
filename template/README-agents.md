@@ -9,6 +9,11 @@ that live here, with you.
 This is the version for **Codex** and for any other agent tool that reads a file called
 `AGENTS.md` at the start. Nothing to install: this folder is the install.
 
+**A community project. Use it at your own responsibility.** We built Context Loop for our own
+work and use it every day. It is free and comes without any warranty: read what it does before
+you run it, and keep a backup of what matters to you. We keep improving it, and we are glad to
+hear what you find.
+
 ---
 
 ## Set it up once
@@ -31,7 +36,7 @@ AGENTS.md            one paragraph: read context/rules.md, the procedures are in
 context/README.md    the map: every file, what it holds, what to edit to change behaviour
 context/rules.md     how the loop behaves here — yours to change
 context/             the state: what is being worked on, what happened, what was decided
-loop/                the eleven procedures the agent follows — read them, they are plain text
+loop/                the twelve procedures the agent follows — read them, they are plain text
 loop/scaffold/       the starting files, kept so an older project can be brought up to date
 example-session-log.md     what a good session log looks like
 ```

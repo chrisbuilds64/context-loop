@@ -1,9 +1,14 @@
 # Context Loop
 
-Eleven procedures and a handful of files that carry context from one agent session to the next —
+Twelve procedures and a handful of files that carry context from one agent session to the next —
 in your own folder, not in a vendor's memory.
 
 This is the package for **Claude Code**, installed as files.
+
+**A community project. Use it at your own responsibility.** We built Context Loop for our own
+work and use it every day. It is free and comes without any warranty: read what it does before
+you run it, and keep a backup of what matters to you. We keep improving it, and we are glad to
+hear what you find.
 
 ---
 
@@ -39,10 +44,10 @@ history — the loop runs without git too.
 
 **The most important part of this pack is the `.claude` directory, and the leading dot makes it
 invisible in Finder and in most file managers.** Select-all and drag will copy the visible files
-and silently leave the skills and the hook behind. You get a folder that looks complete, and
+and silently leave the skills and the hooks behind. You get a folder that looks complete, and
 `/session-start` does not exist.
 
-Use the installer, which checks afterwards that all eleven procedures arrived. If you would rather
+Use the installer, which checks afterwards that all twelve procedures arrived. If you would rather
 do it yourself, the trailing dot is what matters:
 
 ```bash
@@ -55,8 +60,8 @@ Then check:
 ls /path/to/your/project/.claude/skills
 ```
 
-You should see eleven: `session-start`, `session-end`, `observe`, `todo`, `todo-add`, `todo-done`,
-`where`, `manual`, `security-audit`, `doc-audit` and `new-agent`.
+You should see twelve: `session-start`, `session-end`, `observe`, `todo`, `todo-add`, `todo-done`,
+`where`, `reclaim`, `manual`, `security-audit`, `doc-audit` and `new-agent`.
 
 ### If the skills do not show up
 
@@ -65,7 +70,7 @@ Claude Code reads skills at startup. If it was already running when you installe
 ## What you get
 
 ```
-CLAUDE.md                      one sentence: read context/rules.md and follow it
+CLAUDE.md                      the pointer: where the context is, read its rules and facts
 context/README.md              the map: every file, what it holds, what to edit to change behaviour
 context/rules.md               how the loop behaves here — yours to change, never overwritten
 .claude/skills/session-start/  set up on first run, then load context and pick up the thread
@@ -75,12 +80,14 @@ context/rules.md               how the loop behaves here — yours to change, ne
 .claude/skills/todo-add/       put an item on the list, mid-session
 .claude/skills/todo-done/      close an item
 .claude/skills/where/          which context applies and where it lies; switch, or set up a separate one
+.claude/skills/reclaim/        show what a tool has kept about you, bring it into your files, leave a pointer
 .claude/skills/manual/         the version and every command, or the page of one command
 .claude/skills/new-agent/      define a second agent, when one stance is not enough
 .claude/skills/security-audit/ every 14 days: secrets, .gitignore, history, dependencies, agent reach
 .claude/skills/doc-audit/      every 14 days: do the files above still tell the truth
-.claude/hooks/                 puts open topics, uncommitted work and due audits in front of the agent
-.claude/settings.json          wires the hook up
+.claude/hooks/                 two scripts: one puts open topics, uncommitted work and due audits in front
+                               of the agent, one refuses a shell command that would delete context/
+.claude/settings.json          wires the two hooks up
 context/PROJECT-STATE.md       what is being worked on now
 context/session-active.md      which topics are claimed
 context/session-logs/          one file per session, each ending in a Continuation Thread

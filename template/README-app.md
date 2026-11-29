@@ -9,6 +9,11 @@ that live here, with you.
 This is the version for the **Claude apps** (Cowork and the other app surfaces). Nothing to
 install, nothing to configure.
 
+**A community project. Use it at your own responsibility.** We built Context Loop for our own
+work and use it every day. It is free and comes without any warranty: read what it does before
+you run it, and keep a backup of what matters to you. We keep improving it, and we are glad to
+hear what you find.
+
 ---
 
 ## Set it up once
@@ -47,14 +52,15 @@ project-instructions.txt   the paragraph you paste into the project
 example-session-log.md     what a good session log looks like
 ```
 
-`loop/` holds eleven procedures: `session-start`, `session-end`, `observe` for the thing you notice
+`loop/` holds twelve procedures: `session-start`, `session-end`, `observe` for the thing you notice
 mid-session, `todo`, `todo-add` and `todo-done` for the work list, `where` for which context
-applies, `manual` for the list of them, two audits to run every couple of weeks, and `new-agent`
+applies, `reclaim` for bringing in what a tool has remembered about you, `manual` for the list of
+them, two audits to run every couple of weeks, and `new-agent`
 for the day a piece of work needs a different stance.
 
 ## Working in a terminal as well?
 
-There is a second version of this pack for **Claude Code**, where the same eleven procedures are
+There is a second version of this pack for **Claude Code**, where the same twelve procedures are
 installed as skills and a hook puts the state in front of the agent before the first word. Same
 files, same `context/` folder — you can use both on the same project.
 

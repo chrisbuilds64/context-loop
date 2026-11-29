@@ -41,7 +41,7 @@ FRESH=1
 [ -n "$(ls -A "$DEST" 2>/dev/null)" ] && FRESH=0
 
 # The agent directory (.claude or .opencode) is merged file by file: a project that has one keeps
-# what is in it, and the procedures and the hook of an earlier install are replaced by these.
+# what is in it, and the procedures and the hooks of an earlier install are replaced by these.
 # Only a settings.json that is already there is left alone, because it is the project's own.
 merge_agent_dir() {
   local SRC="$1" TARGET="$DEST/$AGENT_DIR"
@@ -59,7 +59,7 @@ merge_agent_dir() {
   if [ "$FRESH" = "1" ]; then
     echo "Installed: $AGENT_DIR"
   else
-    echo "Installed into $AGENT_DIR: the eleven procedures and the hook"
+    echo "Installed into $AGENT_DIR: the twelve procedures and the hooks"
   fi
 }
 
@@ -82,10 +82,10 @@ done < <(find "$STAGE" -mindepth 1 -maxdepth 1 | sort)
 
 echo
 COUNT=$(find "$DEST/$AGENT_DIR/skills" -mindepth 1 -maxdepth 1 -type d 2>/dev/null | wc -l | tr -d ' ')
-if [ "$COUNT" -ge 11 ]; then
-  echo "All eleven procedures are in place."
+if [ "$COUNT" -ge 12 ]; then
+  echo "All twelve procedures are in place."
 else
-  echo "WARNING: expected eleven procedures, found $COUNT — check $DEST/$AGENT_DIR/skills/"
+  echo "WARNING: expected twelve procedures, found $COUNT — check $DEST/$AGENT_DIR/skills/"
   exit 1
 fi
 
@@ -100,13 +100,16 @@ fi
 
 if [ "$SKIPPED_SETTINGS" = "1" ]; then
   echo
-  echo "You already had $AGENT_DIR/settings.json, so yours was left alone. The session-start hook"
-  echo "is installed but not wired up. To use it, add this under \"hooks\" in that file:"
+  echo "You already had $AGENT_DIR/settings.json, so yours was left alone. The two hooks are"
+  echo "installed but not wired up. To use them, add this under \"hooks\" in that file:"
   echo
   echo '    "SessionStart": [{"hooks": [{"type": "command",'
-  echo '      "command": "$CLAUDE_PROJECT_DIR/.claude/hooks/session-context.sh"}]}]'
+  echo '      "command": "$CLAUDE_PROJECT_DIR/.claude/hooks/session-context.sh"}]}],'
+  echo '    "PreToolUse": [{"matcher": "Bash", "hooks": [{"type": "command",'
+  echo '      "command": "$CLAUDE_PROJECT_DIR/.claude/hooks/delete-guard.sh"}]}]'
   echo
-  echo "Without it the loop works the same; /session-start reads the files itself."
+  echo "Without the first the loop works the same; /session-start reads the files itself."
+  echo "Without the second nothing stops the agent from deleting the context folder."
 fi
 
 echo

@@ -1,0 +1,59 @@
+# Compatibility
+
+Where Context Loop runs, and what is different in each place.
+
+**Two platforms are supported officially: Claude (Anthropic) and ChatGPT/Codex (OpenAI).**
+Whatever goes into the package is built and checked for both, and where the handling differs,
+the difference is listed here. OpenCode is listed because it works; it does not carry that
+promise. When a platform is added, this list grows by a column.
+
+The loop itself is the same everywhere: the `context` folder has the identical shape, and the
+procedures are the same text. One project can be worked on from any of them.
+
+**How to read a cell.** A cell says what happens there. Where it says *not run*, nobody has
+tried it yet; that is not the same as "does not work". A row is here because somebody ran it,
+not because it should work. The dated runs are in the [README](README.md#install), under the
+install instructions.
+
+## The platforms
+
+| | Claude Code | Claude apps (Cowork) | Codex | ChatGPT app | OpenCode |
+|---|---|---|---|---|---|
+| **Vendor** | Anthropic | Anthropic | OpenAI | OpenAI | open source |
+| **Officially supported** | yes | yes | yes | yes, *not run yet* | listed, works |
+| **Where the pointer to your context goes** | `CLAUDE.md` | the project's instructions | `AGENTS.md` | the project's instructions, *not run* | `AGENTS.md` |
+| **How it is installed** | plugin, or files under `.claude/` | plugin on your account | plugin, or files with `AGENTS.md` | *not run* | files under `.opencode/` |
+| **Model** | Claude | Claude | OpenAI models | OpenAI models | whatever you point it at; needs a 32k context and reliable tool calling |
+
+## What differs
+
+| | Claude Code | Claude apps (Cowork) | Codex | OpenCode |
+|---|---|---|---|---|
+| **How you call a procedure** | `/context-loop:session-start`, with the plugin's name in front | `/session-start` | `$session-start`. Type `$` and they are listed as `context-loop:session-start`. A slash does not find them | `/session-start` |
+| **Questions with options** | a small dialog | a small dialog | plain text, one question at a time | plain text |
+| **Finding your context** | the working folder, then the list in your home folder (`.context-loop/contexts.md`) | the folders added to the chat; the standard context is found by its mark, so its folder has to be added | as Claude Code | as Claude Code |
+| **State before the first word** (open sessions, uncommitted work, a due audit) | the session-start hook reports it | no hook; `/session-start` works it out from the files | the same hook, once you have trusted the plugin's hooks (see below); otherwise `$session-start` works it out | the `/session-start` command embeds the report, in the terminal interface, not in `opencode run` |
+| **The agent cannot delete your context** | enforced by the delete guard | instructed only | enforced by the same guard, once you have trusted the plugin's hooks (see below) | instructed only |
+| **git at the close** | commits; pushes only if `push-at-close` says yes | often no repository; the close says so once | commits; a push may be refused by Codex's own check of what leaves your computer. The commit then stays local and the close says so | as Claude Code |
+| **`reclaim`: reading what the tool has kept about you** | reads the project's memory folder and `CLAUDE.md` directly. *The procedure itself is not run yet; the same move was done by hand on our own memory* | cannot read the app's memory: you paste it, or ask the app what it remembers. *Not run* | reads `AGENTS.md` and Codex's `memories` folder, where it holds files. *Not run; that folder was empty on our machine* | reads `AGENTS.md`. *Not run* |
+| **`reclaim`: leaving the pointer** | writes it into `CLAUDE.md`, `AGENTS.md` and the memory index, after a yes | gives you the text to paste into the project's instructions; what the app remembers you delete there yourself | writes it into `AGENTS.md`, after a yes | writes it into `AGENTS.md`, after a yes |
+| **Getting a new version** | `/plugin marketplace update chrisbuilds64`, then a new session | Plugins → the marketplace → Check for updates, then a new chat | `codex plugin marketplace upgrade`, then `codex plugin add context-loop@chrisbuilds64` | download the package again |
+
+## The two hooks, platform by platform
+
+The package ships two shell scripts as hooks: one reports the state at the start, one refuses a
+shell command that would delete the context. The README says what each does.
+
+- **Claude Code.** Both run as soon as the plugin is installed. Run on macOS.
+- **Codex.** Codex reads the same hook file and runs the same two scripts, but only after you
+  have trusted them: it does not run a plugin's hooks unreviewed. Run on 2026-11-29 with Codex
+  0.171 on macOS, in a non-interactive run with the trust check switched off for the test:
+  the delete inside the context was refused, the file was still there. Without trust, the
+  hooks did not run and the delete went through. **Not seen:** how the interactive Codex asks
+  you to review the hooks. Separately, Codex refuses `rm -f` commands by itself in a
+  non-interactive run; that is Codex, not Context Loop, and it does not cover a plain `rm`.
+- **Claude apps.** No hooks seen running there. The start report comes from `/session-start`;
+  nothing but the instruction keeps the agent from deleting the context.
+- **OpenCode.** No hook events. The start report is embedded in the command; the guard is not
+  there.
+- **Windows.** Not run, on any platform.
