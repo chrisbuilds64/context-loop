@@ -1,0 +1,32 @@
+{
+  "name": "context-loop",
+  "version": "1.6.1",
+  "description": "Session continuity in your own files: start a session by loading the state, end it by writing down what the next one needs, and keep what the work taught you in between. Includes a work list with a schema, a security audit, a documentation audit, a decision log and a key inventory.",
+  "author": {
+    "name": "Christian Moser",
+    "url": "https://chrisbuilds64.com"
+  },
+  "homepage": "https://github.com/chrisbuilds64/context-loop",
+  "repository": "https://github.com/chrisbuilds64/context-loop",
+  "license": "MIT",
+  "keywords": [
+    "session",
+    "context",
+    "continuity",
+    "handover",
+    "audit"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Context Loop",
+    "shortDescription": "Session continuity in your own files",
+    "longDescription": "Start a session by loading the state, end it by writing down what the next one needs, and keep what the work taught you in between. Everything lives in a folder of plain files that belongs to you.",
+    "developerName": "Christian Moser",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/chrisbuilds64/context-loop"
+  }
+}

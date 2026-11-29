@@ -212,6 +212,11 @@ this. If there is no repository, say so once and do not raise it again in later 
 diverged, say so plainly rather than working around it. With `no`, say in the report that the
 commit is local.
 
+**If the tool you run in refuses the push** (a sandbox without network, or an approval check
+that will not send a private repository, as Codex does), do not look for another way. The commit
+stays local. Say so in the report, with the reason the tool gave and the one command the person
+can run themselves: `git push`.
+
 ## Step 7: Report
 
 Short:

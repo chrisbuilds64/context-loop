@@ -36,8 +36,9 @@ mkdir -p "$OUT"
 PLUGIN_VERSION="$(sed -n 's/.*"version": *"\([^"]*\)".*/\1/p' "$ROOT/.claude-plugin/plugin.json")"
 SKILL_VERSION="$(tr -d '[:space:]' < "$ROOT/skills/session-start/VERSION")"
 MANUAL_VERSION="$(tr -d '[:space:]' < "$ROOT/skills/manual/VERSION")"
-if [ "$PLUGIN_VERSION" != "$SKILL_VERSION" ] || [ "$PLUGIN_VERSION" != "$MANUAL_VERSION" ]; then
-  echo "version mismatch: plugin.json $PLUGIN_VERSION, skills/session-start/VERSION $SKILL_VERSION, skills/manual/VERSION $MANUAL_VERSION" >&2
+CODEX_VERSION="$(sed -n 's/.*"version": *"\([^"]*\)".*/\1/p' "$ROOT/.codex-plugin/plugin.json")"
+if [ "$PLUGIN_VERSION" != "$SKILL_VERSION" ] || [ "$PLUGIN_VERSION" != "$MANUAL_VERSION" ] || [ "$PLUGIN_VERSION" != "$CODEX_VERSION" ]; then
+  echo "version mismatch: .claude-plugin/plugin.json $PLUGIN_VERSION, .codex-plugin/plugin.json $CODEX_VERSION, skills/session-start/VERSION $SKILL_VERSION, skills/manual/VERSION $MANUAL_VERSION" >&2
   exit 1
 fi
 

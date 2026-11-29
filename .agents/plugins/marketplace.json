@@ -1,0 +1,20 @@
+{
+  "name": "chrisbuilds64",
+  "interface": {
+    "displayName": "ChrisBuilds64"
+  },
+  "plugins": [
+    {
+      "name": "context-loop",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

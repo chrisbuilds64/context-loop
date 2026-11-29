@@ -178,28 +178,33 @@ a corner of it gives a context that is right about that corner and knows nothing
 
 ## Install
 
-In the Claude environments the way in is the plugin; in OpenCode and Codex it is files. Either
-way the first session start asks where your context should live and creates it there.
+In the Claude environments and in Codex the way in is the plugin; in OpenCode it is files.
+Either way the first session start asks where your context should live and creates it there.
+The procedures are the same text everywhere, and so is the `context` folder: what one tool
+wrote, the next one reads.
 
 ### In the Claude apps (Cowork)
 
 1. **Plugins → Add → Add marketplace**, enter `chrisbuilds64/context-loop`, **Sync**
 2. On the Plugins page, search for **Context Loop**, open it and select **Add**. Confirm the
    notice about components that run code
-3. Create a project on your folder: **Projects → + → Use an existing folder**. Every new chat
-   you start in that project then works in that folder
-4. Start a chat in the project and run `/session-start`. It asks where your context should
-   live: in this folder, or in one place for everything. For the one place, make a folder named
-   `ContextLoop` on your computer and add it to the project as a second folder
+3. Start a chat and add your folder to it: before you send your first message, click the **+**
+   button in the chat's message box, choose **Add folder**, and pick the folder you work in
+4. Run `/session-start`. It asks where your context should live: in this folder, or in one
+   place for everything. For the one place, make a folder named `ContextLoop` on your computer
+   and add it to the chat as a second folder
 
 **A folder has to be added.** In the app Context Loop can keep its files only in a folder that
 is added to the project or the chat. If no folder is added, every chat gets an empty workspace of its own and nothing carries over to
 the next one. Connecting your computer is not the same as adding the folder.
 
-- **A project is the way that stays set up.** It keeps the folder, so you add it once.
-- **A single chat outside a project** needs the folder each time: before you send your first
-  message, click the **+** button in the chat's message box, choose **Add folder**, and pick
-  your project folder.
+- **A single chat needs its folders each time:** the folder you work in, and your `ContextLoop`
+  folder if your context lives there. This is the way that has been run (2026-11-29). If you
+  forget the `ContextLoop` folder, the start finds no context and says so before it offers to
+  set one up: add the folder and start again.
+- **A project that keeps the folder** would save that step. In the app we tested, "Create a
+  project" offered files to add and no folder, so this way is not confirmed. If your app offers
+  *Use an existing folder* when you create a project, it keeps the folder for every chat in it.
 
 `/session-start` says which folder it is in, and asks before it sets anything up in an empty or
 temporary one. If the folder it names is not yours, stop there and add yours first.
@@ -227,14 +232,18 @@ the plugin name so they cannot collide with your own.
 A new version does not arrive by itself in every tool. `/session-start` tells you in one line
 when a newer one is out, and how to get it:
 
-- **Claude apps:** Customize → Plugins → the marketplace **context-loop** → **Check for
-  updates**. Then start a new chat; an open chat keeps the version it started with. "Sync
+- **Claude apps:** **Plugins** in the sidebar → the marketplace **context-loop** → **Check for
+  updates**. Then start a new chat; an open chat keeps the version it started with. New
+  commands can take a moment to appear in the list; if one is missing, restart the app. "Sync
   automatically" on the marketplace has not fetched new versions reliably for us.
 - **Claude Code:** `/plugin marketplace update chrisbuilds64`, then start a new session. To have
   it done for you: `/plugin` → Marketplaces → chrisbuilds64 → turn auto-update on. It is off by
   default for every marketplace that is not Anthropic's own.
-- **OpenCode, Codex and the file packages:** download the new package and replace the
-  procedures. Your `context/` folder stays as it is.
+- **Codex:** `codex plugin marketplace upgrade`, then
+  `codex plugin add context-loop@chrisbuilds64`, then start a new session. Codex keeps its own
+  copy of the plugin, so it has to be added again. Not yet run from the published repository.
+- **OpenCode and the file packages:** download the new package and replace the procedures. Your
+  `context/` folder stays as it is.
 
 An update never touches your own files. What changed is in [CHANGELOG.md](CHANGELOG.md).
 
@@ -271,7 +280,30 @@ an embedded shell call, which runs in the terminal interface but not in `opencod
 procedures need a model with a real context window — `session-start` is around 3,000 tokens and
 OpenCode's own system prompt takes roughly 10,000, so a 16k local model has nothing left.
 
-### In Codex, and in other tools that read AGENTS.md
+### In Codex
+
+In a terminal:
+
+```
+codex plugin marketplace add chrisbuilds64/context-loop
+codex plugin add context-loop@chrisbuilds64
+```
+
+Then open a new Codex session in your folder, in the terminal or in your editor, and type
+`$session-start`. Three things are specific to Codex:
+
+- **The procedures are called with a dollar sign, not a slash.** Type `$` and they are listed as
+  `context-loop:session-start` and so on. A slash does not find them.
+- **There are no question dialogs.** The first run asks its questions as plain text, one at a
+  time.
+- **A push at the close may be refused.** Codex checks what leaves your computer and can decline
+  to push a private repository. The commit then stays local, the close says so, and you push
+  yourself.
+
+The session-start hook is not wired up for Codex; `$session-start` works out the same report
+from the files.
+
+### In other tools that read AGENTS.md
 
 Take **`ContextLoop-Codex.zip`** from [Releases](https://github.com/chrisbuilds64/context-loop/releases),
 unzip it and open the folder as your project. Say *"start"* to begin and *"close"* to end. The
@@ -301,9 +333,12 @@ Everything in all four is plain text you can read before you run anything.
 
 | Environment | Run | What |
 |---|---|---|
+| Claude app, as a plugin, 1.6.0 | 2026-11-29 | single chats with two folders added: first run with the one place for everything, a second work folder on the same context, `/where`, `/manual`, an older project with a context of its own |
+| Codex, as a plugin, 1.6.0 | 2026-11-29 | in VS Code, on an existing context written by Claude Code: start, work, close. Installed from a local folder, not from the published repository; the first run was not made |
+| Claude Code in VS Code, as a plugin, 1.6.0 | 2026-11-26 | first question, the entry in the settings, switching the standard context |
 | Claude Code, as files | 2026-11-23 | from an empty folder: first start, close, second start picks up the handover |
 | OpenCode | 2026-11-23 | from an empty folder: first start |
-| Codex | 2026-11-23 | first start, close, second start |
+| Codex, as files | 2026-11-23 | first start, close, second start |
 | Claude Code and Claude apps, as a plugin | 2026-09-20 | the loop as it was then: signature, topic, session log with its handover. Not yet repeated with the rules file |
 | Windows | not run | |
 
@@ -314,8 +349,9 @@ questions were given in advance.*
 
 ## What runs where
 
-The loop is the same everywhere. Codex works like the app column, with `AGENTS.md` in place of the
-project instructions. Five things differ, and it is better to know them before you
+The loop is the same everywhere. Codex as a plugin calls the procedures with `$session-start`,
+has no hook output and no question dialogs, and assumes git; as files it works like the app
+column, with `AGENTS.md` in place of the project instructions. Five things differ, and it is better to know them before you
 rely on one:
 
 | | Claude Code | Claude apps (Cowork) | OpenCode |

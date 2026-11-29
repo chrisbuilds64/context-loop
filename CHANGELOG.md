@@ -11,6 +11,38 @@ downloaded.
 
 ---
 
+## 1.6.1 — 2026-11-29
+
+**Codex as a plugin, and what the first test in the Claude app found.**
+
+- **New: Context Loop installs in Codex as a plugin.** Two commands in a terminal, then
+  `$session-start`. It uses the same procedures and the same `context` folder: a session
+  started in Codex picks up what a session in Claude wrote, and the other way round. The README
+  says what is specific to Codex.
+- **The start asks only about an open session on the same topic.** Sessions that are open on
+  other topics are named in one line. With one context for many folders, the question came at
+  every start in every folder.
+- **A forgotten folder in the Claude app is named.** If the start finds no context there, it
+  says first that your `ContextLoop` folder may not be added to the chat, before it offers to
+  set up a new one.
+- **Commands are named the way your tool calls them:** `/session-start` in the Claude app and
+  OpenCode, `/context-loop:session-start` in Claude Code, `$session-start` in Codex. `/manual`
+  and the hints in the other procedures follow the form you used.
+- **The setup asks five questions, one per dialog,** in place of four with two in the last. No
+  second counter.
+- **The signature is drafted only from your answers.** What a tool knows about you from its own
+  memory or your preferences there is not written in by itself; it is named, and you are asked.
+- **`/where` says what you can do next,** for example how to give the folder a context of its
+  own.
+- **A topic named after a folder is offered, not set:** you can give it another name on the
+  spot.
+- **README:** the way into the Claude app is described as it was run (folders added to a chat);
+  the update path there is *Plugins* in the sidebar; new commands can need a restart to appear.
+- **A push that your tool refuses** at the close is reported with its reason; the commit stays
+  local.
+
+---
+
 ## 1.6.0 — 2026-11-26
 
 **Your context has an address.** Until now it lay in the folder you worked in, so you always had

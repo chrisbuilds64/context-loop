@@ -13,11 +13,21 @@ nothing.
 **Print what is below, do not paraphrase it into prose.** Translate it into the language the
 person writes in; command names stay as they are.
 
-**How the commands are called here.** In Claude Code a plugin's commands carry its name in
-front: `/context-loop:session-start`. In the Claude app and in OpenCode they are called by their
-own name: `/session-start`. With the file packages the person says a word instead ("start",
-"close"). If you know which applies, show the commands that way; if not, show the plain names
-and say once that Claude Code puts `context-loop:` in front.
+**How the commands are called here.** It differs by tool:
+
+- Claude Code: with the plugin's name in front, `/context-loop:session-start`.
+- The Claude app and OpenCode: by their own name, `/session-start`.
+- Codex: with a dollar sign, `$session-start`. The list that opens there shows them as
+  `context-loop:session-start`. A slash does not find them.
+- The file packages: a word instead ("start", "close").
+
+**The form in which this manual was called is the form to show.** Called as `/manual`, show
+`/session-start`; called as `/context-loop:manual`, show `/context-loop:session-start`; called
+with `$`, show `$session-start`. Put that sign and that prefix in front of every name in the
+list below and in the `Call` line of a page. If you cannot see how it was called, show the plain
+names, as they stand below, and add one line under the list: "Claude Code: `/context-loop:` in
+front · Claude app, OpenCode: `/` in front · Codex: `$` in front." Never show one tool's form
+to someone who is in another.
 
 ## The version
 

@@ -37,7 +37,7 @@ Read the whole list file if you can: its other lines are the contexts the person
 
 ## Step 2: Without an argument — show
 
-Three lines at most:
+Three lines at most, then the line on what comes next:
 
 - which context this session uses, and where it lies: "This session uses your standard context,
   in <place>." or "This session uses this folder's own context, in <folder>."
@@ -45,6 +45,16 @@ Three lines at most:
 - the other contexts in the list, by name and place, if there are any. If one of them is the
   standard and it does not apply here, say so: "Your standard context is <name>, in <place>. It
   does not apply here, because this folder has a context of its own."
+
+Then one line on what can be done next, only where it applies:
+
+- the session uses the standard context and the folder being worked in is the person's own:
+  "To keep this folder separate from everything else: `/where own`."
+- there are other contexts in the list: "To switch: `/where <name>`."
+
+Name the commands the way they are called in the tool you run in: `/context-loop:where` in
+Claude Code, `/where` in the Claude app and in OpenCode, `$where` in Codex. The form in which
+this procedure was called is the form to use.
 
 If there is none: "There is no context yet. `/session-start` sets one up and asks where it
 should live." Then stop. Do not set one up here.

@@ -16,6 +16,15 @@ numbers. Say what it means for them: "I am noting that this session is open" and
 row"; "the list of sessions" and not "the index line". File names may be named; they can open
 those.
 
+**Name a command the way it is called in the tool you run in.** This text writes
+`/session-start`, `/where own` and so on. The person types it differently depending on the tool:
+in Claude Code with the plugin's name in front (`/context-loop:session-start`), in the Claude app
+and in OpenCode by its own name (`/session-start`), in Codex with a dollar sign
+(`$session-start`; the list there shows it as `context-loop:session-start`), with the file
+packages as a word ("start", "close"). The form in which this procedure was called is the form
+to use for every command you name. Never send someone to a form from another tool. If you
+cannot tell, give the plain name without a sign in front.
+
 ## First: find the context
 
 Everything Context Loop keeps lies in one folder named `context`. It does not have to lie in the
@@ -126,6 +135,13 @@ case skip this step entirely and never mention it.
 
 This is the case when the loop arrives as a plugin: the procedures are installed, the files are
 not. Do not improvise a structure — this skill ships one.
+
+**Where you cannot read the home folder** (the Claude app), "nothing found" has a second
+meaning: the person has a context, and its folder was not added to this chat. You cannot see
+which it is. So say this first, in two sentences, before the question: "I find no Context Loop
+folder in this chat. If you have set one up before, add that folder to this chat and run
+`/session-start` again; if this is your first time, carry on." Then ask. Where you can read the
+home folder and its list is empty or missing, do not say it.
 
 **First look at where you are, and at what you can reach.** Two things decide which answers you
 can offer.
@@ -382,9 +398,9 @@ signature template is the part everyone skips and then misses.
 
 One short message, on its own, before anything is asked:
 
-> Before we start, I set up your agent. I will ask about four things, one at a time: the work,
-> the agent's name, where it starts when it gets a task, and what it should not do. It takes
-> about a minute. Your answers decide how it works with you in every session. From them I draft
+> Before we start, I set up your agent. I will ask about five things, one at a time: the work,
+> the agent's name, where it starts when it gets a task, what would annoy you, and what it must
+> never do without asking. It takes about a minute. Your answers decide how it works with you in every session. From them I draft
 > its signature, the short text that says who the agent is, and you correct it. The signature
 > is not written until you have seen a summary of your answers and said yes.
 
@@ -395,7 +411,7 @@ starts before they expected it. Announcing the shape first is what stops that.
 explaining it again, and do not swap it for "profile" or "persona": the file carries the name,
 and so do the map and the README.
 
-### Ask about four things — one per message, numbered, wait for each answer
+### Ask about five things — one per message, numbered, wait for each answer
 
 **Use the AskUserQuestion tool** for each of them — the small dialog with options, not a line
 of chat. It shows the question as a step, it always offers a free-text answer under "Other", and
@@ -403,14 +419,15 @@ the person cannot mistake it for several questions at once. If the tool is not a
 environment, ask the same question in plain text, one per message, with the options as a short
 list and one more line: "Or say it in your own words."
 
-Begin each question with its count, "1 of 4" to "4 of 4", so the person knows how far along
-they are. That count is the one numbering said aloud.
+Begin each question with its count, "1 of 5" to "5 of 5", so the person knows how far along
+they are. That count is the one numbering said aloud: one question per dialog, so that no second
+counter appears beside it.
 
 **Every option is said in plain words, with what it means beside it.** No term of the trade
 stands alone: not "bottom-up", not "abstraction", not "hedge". The person answering may never
 have written a line of code.
 
-**1 of 4 — the work.** Header `Work`. *What will you mostly use this agent for?* Options, each
+**1 of 5 — the work.** Header `Work`. *What will you mostly use this agent for?* Options, each
 with its description:
 
 - **Building** — making software, websites, tools
@@ -420,12 +437,12 @@ with its description:
 
 "Other" takes the answer that fits none of them, and two sentences is plenty.
 
-**2 of 4 — the name.** In plain text, not in the dialog: *"What should the agent be called?"*
+**2 of 5 — the name.** In plain text, not in the dialog: *"What should the agent be called?"*
 Wait for the answer; the name decides the directory. **Do not suggest a name and do not offer a
 default.** This is the first thing the person makes their own, and a suggested name is waved
 through.
 
-**3 of 4 — where it starts.** Header `Starts from`. *When it gets a task, where should it
+**3 of 5 — where it starts.** Header `Starts from`. *When it gets a task, where should it
 start?* Options, each with its description:
 
 - **From the details** — gathers the facts and requirements first, then builds up. Good for
@@ -442,18 +459,16 @@ for writing; for an answer in their own words, the one that fits it best. On "No
 why. This matters more than it sounds: a different starting point is the whole reason to have a
 second agent later — same model, different blind spot.
 
-**4 of 4 — what you do not want.** Two questions in one dialog, both multi-select. If the tool
-is not available, ask them one after the other, as "4 of 4, first part" and "4 of 4, second
-part".
-
-Header `Not this`. *What would annoy you?*
+**4 of 5 — what would annoy you.** Multi-select, in a dialog of its own. Header `Not this`.
+*What would annoy you?*
 
 - **Agreeing with me too easily**
 - **Writing more than I asked for**
 - **Making things more complicated than they need to be**
 - **Talking around it** instead of saying what it thinks
 
-Header `Limits`. *What must it never do without asking?*
+**5 of 5 — the limits.** Multi-select, in a dialog of its own. Header `Limits`. *What must it
+never do without asking?*
 
 - **Change anything outside the folder we work in**
 - **Do anything final** — send, delete, publish
@@ -461,7 +476,7 @@ Header `Limits`. *What must it never do without asking?*
 The first limit never means Context Loop's own files: the context may lie outside the working
 folder, and keeping it is what the procedures are for.
 
-These are the most useful answers of all, and the ones nobody volunteers. Both go into the
+These two are the most useful answers of all, and the ones nobody volunteers. Both go into the
 signature under its boundaries: what was picked under `Not this` as what the agent should not
 do, and what was picked under `Limits` in a list of its own, headed "Never without asking",
 in the words of the option. A limit is an instruction to the agent, not a lock. Do not write
@@ -472,7 +487,7 @@ after the draft, and that is where a thin answer gets filled in.
 
 ### Summarise, then ask before writing
 
-When all four are answered, show them in two or three plain sentences. Use the agent's name
+When all five are answered, show them in two or three plain sentences. Use the agent's name
 and what the person said; the lines below give the content, not the wording:
 
 > **<Name>** helps with <the work>. It starts from <the details | the goal | the person>. It
@@ -490,6 +505,13 @@ written out properly. Replace the placeholders. Delete the instructions to thems
 
 **Write it in the language the person answered in.** The file is theirs; the template is only
 a template.
+
+**Only from the answers.** What you know about the person from anywhere else (this tool's
+memory of them, their personal preferences or standing instructions in this tool, earlier chats)
+does not go into the signature by itself. The signature travels to other tools and other models,
+and what is in it has to be something the person said here. If something from there plainly
+belongs in it, leave it out of the draft and name it in the correction round, each as one line:
+"From your settings in this tool, not from your answers: <what>. Shall I add it?"
 
 **Then bring the rest into that language.** The language of the first answer is the language of
 this project. If it is not English:
@@ -635,7 +657,8 @@ context serves many folders, and a folder usually belongs to one topic. The file
   heading and the table if it is not there, and say one line: "I will remember that the folder
   <name> belongs to <topic>. If this folder should have a context of its own, separate from
   everything else, say so." Right after the first run this line is the one that names the
-  topic; add "Say so if the topic should be called something else."
+  topic; say it as an offer: "I call this topic <name>, after the folder. Keep it, or give it
+  another name: what you say is what it is called from now on."
 
 This applies only to a folder of the person's, and only when the standard context was found by
 the search, not chosen. A temporary workspace and the home folder get no row. A context that
@@ -674,9 +697,20 @@ so in one line and load that agent's signature and working notes now.
 
 ## Step 3: Sessions that are still open
 
-Look at every row in `context/session-active.md`, not only the one for this topic. Each row is a
-session that was started and not closed. Most people do not know a row exists, so this step is
-where open sessions get cleared up; without it they pile up.
+Look at every row in `context/session-active.md`. Each row is a session that was started and
+not closed. Most people do not know a row exists, so this step is where open sessions get
+cleared up; without it they pile up.
+
+**Which ones you ask about.** One context serves many folders, and someone who works in several
+of them in parallel has sessions open on other topics most of the time. Asking about each of
+them at every start is noise. So:
+
+- **An open session on the topic of this session:** ask, as described below. That is the one
+  that can collide with what is about to happen.
+- **Open sessions on other topics:** do not ask. Name them in one line, after the questions:
+  "Still open: <topic> since <date>, <topic> since <date>. Say so if I should go through them."
+  If the person says so, now or later, handle each as described below.
+- **If the rules of the project say to ask about every open session,** the rules win.
 
 **Say it in plain words.** No "claimed", no "slug", no "row". Say which session is still open,
 since when, and what it was about: "The session about <topic> from <date, time> was not closed."
@@ -687,7 +721,7 @@ every step of the session-end procedure for it except its last one, the label: l
 decisions, state, release, commit. Say in one line that you did, and carry on with the new
 start. Starting again means the last stretch is finished.
 
-**For every other open session, look for traces before you ask.** The row gives the start time.
+**For every open session you ask about, look for traces before you ask.** The row gives the start time.
 What counts as a trace, strongest first:
 
 - commits since the start (`git log --since`), in the folder of the context and in the working
@@ -733,8 +767,8 @@ Always ask; never close a session silently. First option, the usual case:
 
 Put what will happen into the option text, so the person sees it before choosing.
 
-**More than three open sessions:** do not ask one by one. List them with their dates and ask
-once: close all that are finished, or go through them. Then act as above for each.
+**More than three open sessions to ask about:** do not ask one by one. List them with their
+dates and ask once: close all that are finished, or go through them. Then act as above for each.
 
 ## Step 4: Claim the topic
 
@@ -838,12 +872,16 @@ until its marketplace is checked by hand.
      "Download the new version from that page and put its files in place of the old ones; your
      `context` folder stays as it is."
    - It lies anywhere else, so it came as a plugin, and you run in the Claude app: "In the app:
-     Customize → Plugins → the marketplace context-loop → Check for updates, then start a new
-     chat."
+     Plugins → the marketplace context-loop → Check for updates, then start a new chat. If a
+     new command is not in the list yet, restart the app."
+   - It came as a plugin and you run in Codex: "In a terminal:
+     `codex plugin marketplace upgrade`, then `codex plugin add context-loop@chrisbuilds64`,
+     then start a new session."
    - It came as a plugin and you run in Claude Code, in a terminal or an editor: "Type
      `/plugin marketplace update chrisbuilds64`, then start a new session." The marketplace
      carries a different name there than in the app; that is not a mistake.
-   - You cannot tell which tool you are: give the two plugin ways, one sentence each. Never
+   - You cannot tell which tool you are: give the plugin ways of the Claude app and Claude Code,
+     one sentence each. Never
      name a way you know does not apply.
 
 Say it once per session, here, and do not come back to it. Do not update anything yourself.
