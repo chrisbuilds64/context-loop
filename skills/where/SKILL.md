@@ -111,7 +111,7 @@ For a project that must stay separate: a client's work, anything that should not
    If you can write the list file, add a line for it in the form `<name> | <place>`: the name of
    the folder, its full path, and no `default`.
 6. Say: "Done. Run `/session-start`, here or in a new chat: it puts the starting files there
-   and sets up this context's agent." The start finds the empty folder and does the rest; this procedure cannot,
+   and starts you with a standard agent." The start finds the empty folder and does the rest; this procedure cannot,
    because the starting files travel with `/session-start`.
 
 To give a folder back to the standard context, the person removes or renames its `context`
