@@ -106,7 +106,8 @@ example-session-log.md         what a good log looks like — an example, not yo
 
 ## The first session
 
-Run `/session-start`.
+Run `/session-start`. Or begin at the other end: work as you always do, and type `/session-end`
+when the conversation is worth keeping. It needs no start before it.
 
 The first time, it starts you with a standard agent and carries straight on. When you want an
 agent that fits you, `/new-agent` asks about five things, one at a time, each in a small dialog

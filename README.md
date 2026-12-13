@@ -2,19 +2,32 @@
 
 **Your assistant remembers for itself. This is the memory that belongs to you.**
 
-**Start small.** Two commands carry it: `/session-start` picks up where the last session
-stopped, `/session-end` writes down what the next one needs. Everything else is optional and
-waits until you want it: a work list, audits, observations, several agents, work from the phone.
+**Start with the end.** A conversation often turns out to be worth keeping only along the way.
+When it does, type `/session-end`: it writes a session log you can open and read, with what was
+done, what was decided and why, what is open, and the sentence to go on with. You need not
+have started anything first.
+
+**Then start from it.** Next time, `/session-start` picks up where that log stopped. Those two
+commands carry it. Everything else is optional and waits until you want it: a work list,
+audits, observations, several agents, work from the phone.
 
 **Not tied to one tool.** It is plain files and plain text procedures. It has been run in
 Claude Code, the Claude apps, Codex and OpenCode, and a tool that reads `AGENTS.md` can use
 it. On macOS so far; Windows is untested. What was run where is [listed below](#what-runs-where).
 
-**The first start, in three steps:**
+**Once: set it up.** Install it for your tool ([Install](#install); in Claude Code two lines).
 
-1. Install it for your tool ([Install](#install); in Claude Code two lines).
-2. Type `/session-start` and answer one question: where your files should live.
-3. Work. When you stop, type `/session-end`.
+**Every time: one command.**
+
+1. Work as you always do, on something that is not confidential the first time.
+2. When the conversation is worth keeping, type `/session-end`. The first time it asks one
+   thing: where your files should live.
+3. Open the log at the path it names. That is the first success: a file of yours, readable
+   without any tool.
+
+**Before you try it, know this.** The files are plain text, not encrypted. And what the
+assistant reads or writes passes through the company whose model you use, as everything in
+that chat does. Context Loop itself sends nothing anywhere. More in [SECURITY.md](SECURITY.md).
 
 The rest of this page is for looking things up.
 
@@ -57,11 +70,14 @@ you run it, and keep a backup of what matters to you. We keep improving it, and 
 hear what you find. What it protects and what it does not is in [SECURITY.md](SECURITY.md).
 
 ```
-/session-start   loads the state, the agent's signature, and the last handover on your topic
-   ... work ...
-/observe         keeps the thing you noticed at 14:20 and can't reconstruct at 19:00
    ... work ...
 /session-end     writes the session log, adds it to the index, records decisions, updates the state
+
+/session-start   next time: loads the state, the agent's signature, and the last handover on your topic
+   ... work ...
+/observe         optional: keeps the thing you noticed at 14:20 and can't reconstruct at 19:00
+   ... work ...
+/session-end
 ```
 
 Everything it writes is text you can read, correct, diff and take somewhere else. There is no
@@ -292,7 +308,8 @@ a corner of it gives a context that is right about that corner and knows nothing
 ## Install
 
 In the Claude environments and in Codex the way in is the plugin; in OpenCode it is files.
-Either way the first session start asks where your context should live and creates it there.
+Either way the first command you use, `/session-end` or `/session-start`, asks where your
+context should live and creates it there.
 The procedures are the same text everywhere, and so is the `context` folder: what one tool
 wrote, the next one reads.
 
@@ -337,8 +354,9 @@ reads from the network is its own newest version number (see "Updating").
 /plugin install context-loop@chrisbuilds64
 ```
 
-Then `/context-loop:session-start` in any project — Claude Code prefixes plugin procedures with
-the plugin name so they cannot collide with your own.
+Then `/context-loop:session-end` at the end of a conversation worth keeping, and
+`/context-loop:session-start` the next time, in any project — Claude Code prefixes plugin
+procedures with the plugin name so they cannot collide with your own.
 
 ### Updating
 

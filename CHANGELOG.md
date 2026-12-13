@@ -28,6 +28,10 @@ by a program.**
   checks again. The report ends with one line, for example "Checked by a program: 9 ok, 0
   failed, 2 unchecked". The script reads and changes nothing. Without Python the agent goes
   through the same eight points by reading and says that no program checked it.
+- **It begins with the end.** `/session-end` works in a conversation that was never started as
+  a session: the topic is taken from the conversation, the log is named by its full path, and
+  where there is no context yet the close sets one up with one question. A write that is refused
+  is reported as not closed, with a file to import instead.
 - **A session you forget to close is no longer lost.** The agent keeps a short handover for
   every open session in `context/handover.md` and rewrites it as the work goes on: what is done,
   what is open, the sentence the next session would begin with. `/session-end` turns it into

@@ -96,8 +96,8 @@ should live, and starts you with a standard agent.
 Writes: notes the session as open; on the first run, the starting files.
 Starts: only when you call it.
 
-**session-end** — close the session.
-Call: `session-end [name for the log]`.
+**session-end** — close the session, or keep a conversation that was never started as one.
+Call: `session-end [name for the log]`. It needs no `session-start` before it.
 Does: writes the session log with a handover for the next session, adds it to the index of
 sessions, completes the decisions, updates the project state, notes the session as closed,
 commits if the folder is a git repository and pushes if it has a remote. Where your context
