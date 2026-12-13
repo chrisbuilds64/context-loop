@@ -91,7 +91,12 @@ if [ -n "$MISSING" ]; then
     BORN=$(epoch "${FIRST%%_*}")
     [ -n "$BORN" ] && AGE=$(( (NOW - BORN + 43200) / 86400 ))
   fi
-  if [ -n "$AGE" ] && [ "$AGE" -ge "$INTERVAL" ]; then
+  # Without git there is little for an audit to look at, and a person who keeps a context in a
+  # plain folder did not ask to be reminded of one. The reminder begins with the first audit they
+  # run themselves, which leaves a file here.
+  IN_GIT=0
+  git -C "$ROOT/context" rev-parse --show-toplevel >/dev/null 2>&1 && IN_GIT=1
+  if [ "$IN_GIT" = "1" ] && [ -n "$AGE" ] && [ "$AGE" -ge "$INTERVAL" ]; then
     OUT+="AUDITS: none run yet. Start the $INTERVAL-day cadence with:$MISSING"$'\n'
   fi
 fi

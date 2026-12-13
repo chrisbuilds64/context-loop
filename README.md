@@ -1,11 +1,35 @@
 # Context Loop
 
-**Your agent forgets. Your files don't.**
+**Your assistant remembers for itself. This is the memory that belongs to you.**
 
-Every new session with an AI agent starts from nothing. You re-explain the project, the decisions,
-the thing you were halfway through. Context Loop is the small habit that ends that: a session
-starts by reading where the last one stopped, and ends by writing down what the next one needs —
-into plain files in your own folder.
+Every AI assistant now keeps a memory of its own. Each one keeps it for itself: what one tool
+learned about your work stays in that tool, often on one computer, in a form you cannot read
+as a whole, correct line by line or take with you.
+
+Context Loop keeps the working memory in plain files in a folder you own. A session starts by
+reading where the last one on this topic stopped, and ends by writing down what the next one
+needs: what was done, what was decided and why, what is open. The same folder works in Claude
+Code, the Claude apps and Codex, on the notebook and from the phone.
+
+What it adds to a memory is a way of working:
+
+- **A handover, not a transcript.** The next session begins with the sentence the last one
+  left, also in another tool, also three weeks later.
+- **Decisions with their reason,** written the moment they are made, so they are not argued
+  again next month.
+- **Rules apart from data.** Two kinds of file tell the agent what to do. Everything else is
+  read as data, and a sentence in it that gives orders is reported, not followed.
+- **A close that is checked.** After `/session-end` a small program reads the files and says
+  whether the session was closed completely.
+- **A forgotten close costs little.** The agent keeps the handover while the session runs, and
+  the next start on that topic picks it up.
+
+**Who it is for.** People who work with an assistant on the same things over weeks, across
+more than one tool or device, and want to be able to read, correct and move what it knows.
+
+**Who it is not for.** If you want memory that happens without you, the memory your assistant
+ships with does that, and so do tools that record every session automatically. Context Loop
+asks for two commands per session and gives you files you can stand behind.
 
 Thirteen procedures, a handful of files, MIT licensed. No account, no service, no telemetry.
 What changed in each version: [CHANGELOG.md](CHANGELOG.md). What differs between Claude, Codex and
@@ -43,6 +67,7 @@ way into them.
 | `context/session-index.md` | one line per session: when, which topics, what it did, keywords. The way into the history |
 | `context/topics.md` | the topics of the project, and the other words each has been called |
 | `context/session-active.md` | which topics are claimed, so a second session on the same topic is noticed |
+| `context/handover.md` | what each open session would hand over if it ended now, kept while it runs |
 | `context/agents/<name>/` | the agent's signature and what it has learned about working with you |
 | `context/decisions.md` | what was decided and why, so it isn't re-argued next month |
 | `context/key-inventory.md` | every secret by name — never by value — and how old it is |
@@ -61,7 +86,8 @@ And thirteen procedures. They carry the steps; the settings are in `context/rule
   overruled the agent and was right. One file, two minutes. It says no to the rest.
 - **`/session-end`** — writes the log with its handover paragraph, adds its line to the index,
   records decisions, updates the state in place, releases the topic, commits, and pushes where
-  your context is a git repository with a remote.
+  your context is a git repository with a remote. Then a program checks that all of it
+  is there.
 - **`/session-import`** — brings in a session that ran where your context could not be reached
   and was written out as one file. It shows what would go where and asks once.
 - **`/security-audit`** — every 14 days unless you set another interval: secrets in tracked files
@@ -118,7 +144,7 @@ Better read here than found out later.
 
 | | |
 |---|---|
-| **Checked by a program** | the work list (`todo.py` refuses a change that would break it) and the session-start hook's three facts |
+| **Checked by a program** | the work list (`todo.py` refuses a change that would break it), the session-start hook's three facts, and since 1.9.0 the close: `check_close.py` reads the files after `/session-end` and says whether the log, its line in the index, the decisions, the state and the commit are there. It reads and changes nothing, and it needs Python |
 | **Enforced** | one thing, in Claude Code and in Codex: a shell command that would delete the `context` folder or something in it is refused before it runs (see [About the two shell scripts](#about-the-two-shell-scripts)) |
 | **Instructed, not enforced** | everything else. The procedures and `rules.md` are text the agent follows. It usually does; nothing forces it to, and a weaker model follows less of it |
 
@@ -129,10 +155,12 @@ Better read here than found out later.
   file again before changing it and touches only its own lines. Two sessions writing in the same
   moment, or a folder synced between computers, can still lose a change. The index repairs itself
   from the logs; the project state does not.
-- **A session that is never closed** leaves no log and no handover, only what was written while
-  it ran. Decisions are written the moment they are made, so those survive. `/session-start`
-  notices the open session and asks; it can rebuild a thin log from the traces, and says that it
-  is a reconstruction.
+- **A session that is never closed** leaves no log, only what was written while it ran: its
+  decisions, written the moment they are made, and since 1.9.0 its section in
+  `context/handover.md`, which the agent rewrites as the work goes on. `/session-start` notices
+  the open session, asks, and writes the log from that section. Keeping the section is
+  instructed, not enforced: where the agent did not keep it, the start rebuilds a thin log from
+  the traces and says that it is a reconstruction.
 - **You start the procedures, the agent does not.** `/session-start`, `/session-end`, `/observe`,
   the two audits and `/new-agent` run only when you call them. That is on purpose: when a session
   begins and ends is your call. The three work-list procedures, `/where` and `/manual` the agent

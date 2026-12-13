@@ -21,6 +21,7 @@ There are three parts.
 | `session-index.md` | one line per session: when, which topics, what it did, keywords. The way into the logs |
 | `topics.md` | the topics of this project, and the other words each has been called |
 | `session-active.md` | which topics are claimed right now |
+| `handover.md` | what each open session would hand over if it ended now. Kept while the session runs, so a session that is never closed is not lost |
 | `decisions.md` | what was decided, and why, each entry under its topic |
 | `todo.json` | the work list. Items change only through `scripts/todo.py`, which checks before it saves |
 | `observations/` | what the work taught you, before it became a decision |

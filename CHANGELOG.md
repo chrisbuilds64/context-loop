@@ -18,7 +18,25 @@ hear what you find.
 
 ## 1.9.0 — not published yet
 
-**The first session starts with one question, and every start reads less.**
+**The first session starts with one question, every start reads less, and a close is checked
+by a program.**
+
+- **A close is checked, not only announced.** After `/session-end` a small script,
+  `context/scripts/check_close.py`, reads the files and says for each of eight points whether it
+  holds: the log and its head, its line in the index, the topics, the decisions, the project
+  state, the open session, the commit and the push. What it finds missing, the close does and
+  checks again. The report ends with one line, for example "Checked by a program: 9 ok, 0
+  failed, 2 unchecked". The script reads and changes nothing. Without Python the agent goes
+  through the same eight points by reading and says that no program checked it.
+- **A session you forget to close is no longer lost.** The agent keeps a short handover for
+  every open session in `context/handover.md` and rewrites it as the work goes on: what is done,
+  what is open, the sentence the next session would begin with. `/session-end` turns it into
+  the log. If you never close, the next `/session-start` on that topic finds it, asks, and
+  writes the log from it. Until now such a session left only its decisions and a log
+  reconstructed from traces.
+- **A session log that was changed afterwards is named.** A closed log is history. Where the
+  context is in git, the start and the close now say when one was edited or removed after it
+  was written, with who and when.
 
 - **One question at the first run.** `/session-start` asks where your context should live and
   then works. Until now it also asked five things about your agent, showed you a draft to

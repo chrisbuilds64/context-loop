@@ -24,18 +24,19 @@ English, set `language:` and translate the two files as the first run does (`fir
 
 Say in one line that the two files were added and what they are for, then carry on.
 
-## 2. Bring the work-list tools up to date
+## 2. Bring the tools up to date
 
 Read the one line in `scaffold/scripts/VERSION`, beside this file, and the one line in
 `context/scripts/VERSION`. If they are the same, or there is no `scaffold/` beside this file,
 skip this part entirely and never mention it.
 
-If the project's number is lower, or its file is missing, the package brings newer tools for the
-work list than this project holds:
+If the project's number is lower, or its file is missing, the package brings newer tools than
+this project holds:
 
-1. Copy `scaffold/scripts/todo.py`, `scaffold/scripts/todo_validate.py` and
-   `scaffold/scripts/VERSION` over the ones in `context/scripts/`. Nobody edits these by hand.
-2. `context/todo.schema.json` may hold fields the user added. Ask once before replacing it:
+1. Copy every file in `scaffold/scripts/` over the ones in `context/scripts/`: the tools of
+   the work list, `check_close.py` and `VERSION`. Nobody edits these by hand.
+2. `context/todo.schema.json` may hold fields the user added. If it differs from
+   `scaffold/todo.schema.json`, ask once before replacing it; if the two are the same, skip this:
    "Context Loop brings a newer description of the work list. Replace yours? If you added fields
    of your own, say no and I add only what is new." On no, add the new fields from
    `scaffold/todo.schema.json` to theirs and leave the rest.
@@ -212,7 +213,7 @@ If something was changed and you have not said so yet, say in one line what.
 ## 4. A file of the standard is missing — create it
 
 **Trigger:** `context/session-index.md`, `context/topics.md`, `context/facts.md` or
-`context/pointer.md` does not exist. If all four are there, skip this part entirely and never
+`context/pointer.md` or `context/handover.md` does not exist. If all five are there, skip this part entirely and never
 mention it.
 
 Copy the missing file from `scaffold/`, beside this file; if there is no `scaffold/`, write it

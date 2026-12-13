@@ -187,7 +187,9 @@ procedure.
 ## The language of the context
 
 **Then bring the rest into that language.** The language the person writes to you in is the
-language of this context. If it is not English:
+language of this context. If it is not English, say one line before you begin, in their
+language: "I am putting your files into <language>. That takes a moment longer than a start in
+English, and it happens only this once." Then:
 
 1. In `context/rules.md`, set the `language:` line under Settings to its code (`de`, `fr`, `ja` …).
 2. Translate `context/rules.md`, `context/README.md`, `context/facts.md` and
@@ -201,6 +203,8 @@ language of this context. If it is not English:
    - the six field names in the head of a session log (`Date`, `Closed`, `Agent`, `Topics`,
      `Summary`, `Keywords`);
    - the marker `(none yet)`, wherever it stands, and the placeholder `<context>` in the pointer;
+   - in `context/handover.md`, which you translate as well: the heading of a section,
+     `## <topic> — started <YYYY-MM-DD HH:MM>`, and the label `**Updated:**`;
    - file and folder names, command names, and code in single backticks;
    - the names of parts of files that are not translated: "Working on now", "Next", "Done",
      "Blocked", "Debt" and "Focus" in the project state, "Also called" in the list of topics.

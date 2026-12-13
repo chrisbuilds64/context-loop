@@ -17,6 +17,21 @@ again immediately before the change, and changed where it needs changing: a line
 edited, a row removed. Never write a shared file back from what you read at the start of the
 session.
 
+## Closed means
+
+A session is closed when these hold. They are what Step 6c checks, with a program where one
+runs:
+
+1. The log is there, under its name, with all six lines of its head and a handover at the end.
+2. The index holds exactly one line for it, the same as the head.
+3. Every topic in the head is in `context/topics.md`.
+4. No decision still points to this session as open; each names the log.
+5. The project state names this session.
+6. The row of this session is gone from `context/session-active.md`, and its section from
+   `context/handover.md`.
+7. Everything under `context/` is committed, and pushed where the rules ask for it.
+8. No log of an earlier session was changed.
+
 ## Step 0: Read the rules
 
 **Where the context is.** Every path here that begins with `context/` lies in the context of
@@ -79,7 +94,9 @@ field names in the head of a session log are never translated.
 closed one. If the folder of the context lies in a git repository whose branch follows one on a
 remote, run `git -C <place>/context pull --ff-only` once, before the first file is written. If it
 brought something, say in one line that a newer state arrived, and read every file again before
-you change it, as this procedure asks anyway. If it refuses or cannot reach the remote, say so
+you change it, as this procedure asks anyway. The same limit applies as at the start: where
+the newer state on the remote changes files outside `context/`, do not pull; say so in one
+line and carry on as after a refused pull. If it refuses or cannot reach the remote, say so
 in one line with the reason and carry on: no merge, no rebase, no stash. The commit of this
 session stays local then, and the report says that the two states have to be brought together
 by the person. If the rules say not to fetch, the rules win. In a context that is not a git
@@ -106,11 +123,18 @@ to the user saying the name.
 
 Go through the whole conversation and pull out what the rules ask a session log to hold.
 
+**Read your section in `context/handover.md` as well,** the one headed with this session's
+topic and start time. The session kept it while it ran. If the conversation was shortened along
+the way, the section holds what you no longer see; where the two differ, the conversation you
+can still read is right, and the section fills the gaps. Without such a section, carry on.
+
 **If nothing happened in this session** — no work, no decision, nothing said that should last —
 there is nothing to hand over, and a log of it would only stand between the next session and the
 last real handover. Do not write one, and add no line to the index or the project state. Read
-`context/session-active.md` again, remove this session's row (Step 5), say one line, "Nothing to
-record; the session is closed.", add what the rules ask to be said after closing, and stop.
+`context/session-active.md` again, remove this session's row and its section in
+`context/handover.md` (Step 5), commit that as Step 6 describes, run the check of Step 6c with
+`--no-log`, say one line, "Nothing to record; the session is closed.", add what the rules ask
+to be said after closing, and stop.
 This holds even where the rules ask for a log at every close: a log records what happened, and
 nothing did. What `/session-start` cleared up at the beginning,
 such as an earlier session it closed, is not work of this session.
@@ -228,6 +252,10 @@ out of date, say so in the report; do not correct it here.
 Read `context/session-active.md` again now. Remove the one row this session added: the row with
 its topic and its start time. Leave the header and every other row.
 
+Then read `context/handover.md` again and remove the section headed with the same topic and
+start time, down to the next `## ` heading. Its content is in the log now. Leave every other
+section; they belong to sessions that are still open.
+
 ## Step 5b: The project's own steps
 
 Run the steps listed in the rules under "Your own steps at the end", in order. If the list is
@@ -266,6 +294,15 @@ Other devices find this session only once it is pushed. If the push fails or the
 diverged, say so plainly rather than working around it. With `no`, say in the report that the
 commit is local.
 
+**Never push work that is not this session's.** A context can lie in a repository that holds
+other things as well, code for one. A push sends every commit of the branch that the remote
+does not have, not only yours. So look first:
+`git -C <place>/context log --format=%h --name-only @{u}..HEAD`. If a commit other than the one
+you just made is in that list and touches a file outside `context/`, do not push. Say in the
+report: "Not pushed: this branch holds <n> commits that are not on the remote yet and are not
+from this session. A push would send them too. Run `git push` when they are ready to go." If
+the rules of the project say to push the whole repository, the rules win.
+
 **Never push to a repository that anyone can read.** Before the push, take the address of the
 remote, bring it into the form `https://<host>/<owner>/<repository>.git`, and ask the host
 for it without any login:
@@ -290,8 +327,10 @@ can run themselves: `git push`.
 line of this context in `.context-loop/seen.md` there to the time now and the commit the
 repository stands at after this commit (`-` without git), in the form
 `<full path of the place> | <YYYY-MM-DD HH:MM> | <commit>`. Create the file if it is not there;
-change no other line. Without git the line carries the checksum over the rules
-file and the signatures, made now, as `/session-start` describes. If the pull at the beginning
+change no other line. Without git the line carries a fourth part, the checksum over the rules
+file and the signatures, made now: `<place> | <time> | - | <checksum>`, with the checksum from
+`cat context/rules.md context/agents/*/*-signature.md | shasum -a 256` (or `sha256sum`,
+`Get-FileHash`). If the pull at the beginning
 of this close was refused, leave the note as it is: what waits on the remote is still not on
 this device, and the next start has to name it. The next `/session-start` on
 this device then reports what others added, and not this session. Where the home folder cannot be reached, skip this without a word.
@@ -322,6 +361,32 @@ holds the text for it, the same for every tool. Take the first case that applies
   instructions instead of a file:** say one line: "So that every chat in this project finds
   your files, paste the text from `context/pointer.md` into the project's instructions."
 
+## Step 6c: Check the close
+
+Saying that a session is closed is not the same as its being closed. Look, after the commit
+and the push and before you report.
+
+If `context/scripts/check_close.py` exists, run it, with the topic and the start time of the row
+you removed in Step 5 (on Windows `python` or `py`):
+
+```bash
+python3 context/scripts/check_close.py --log <log file> --topic <topic> --started "<YYYY-MM-DD HH:MM>"
+```
+
+After a session in which nothing happened, `--no-log` takes the place of `--log <log file>`. The
+script reads and changes nothing. Each line it prints is `ok`, `FAIL` or `unchecked`.
+
+- **A line says `FAIL`:** do what is missing now, by the step above that it belongs to, and run
+  the script again. Two things you do not repair: a log of an earlier session that was changed
+  ("history") is reported and left as it is, and a push that was refused stays refused. If
+  something still fails after the second run, leave it and report it.
+- **`unchecked`** is not a failure. It means the script could not look from here, most often
+  because the context is not in a git repository.
+
+If the script is not there or Python does not answer, go through the eight points of "Closed
+means" yourself, reading each file again. That is a check by the same agent that did the work:
+say so in the report.
+
 ## Step 7: Report
 
 Short:
@@ -329,7 +394,9 @@ Short:
 - the name of the session log;
 - the state, as a count: "State: 2 lines added, 1 removed, the rest untouched";
 - what was committed, and whether it was pushed;
-- anything still open that carries a date, with its number on the work list if it has one.
+- anything still open that carries a date, with its number on the work list if it has one;
+- the check, in one line: "Checked by a program: 9 ok, 0 failed, 2 unchecked (no git)." Name
+  every failed point in plain words. Without the script: "Checked by reading, not by a program."
 
 Then whatever the rules ask to be said after closing, in one sentence.
 

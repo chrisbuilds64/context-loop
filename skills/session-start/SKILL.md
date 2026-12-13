@@ -90,7 +90,9 @@ stays in this one context.** Nothing switches it in between, not a choice made l
 folder that is added.
 
 **If the context is not in the working folder, say so in one line, before anything else:**
-"Working in <working folder>. Your context is in <place>." Nothing is created in the working
+"Working in <working folder>. Your context is in <place>." That line comes before every
+question of this procedure and of the two files beside it, so that the person knows which
+context a question is about before they answer it. Nothing is created in the working
 folder. If there is no folder of the person's to work in (a temporary workspace, nothing
 connected), say only where the context is. Right after `first-run.md` created the context, its own
 line says where it is; then say only "Working in <working folder>."
@@ -132,15 +134,29 @@ What can be done depends on where the context is kept. Find out which of the thr
 
 - **A git repository with a remote.** The folder of the context lies in a repository
   (`git -C <place>/context rev-parse --show-toplevel` answers) and its branch follows one on a remote
-  (`git -C <place>/context rev-parse --abbrev-ref @{u}` answers). Then run, once, and give it no more
-  than about twenty seconds:
+  (`git -C <place>/context rev-parse --abbrev-ref @{u}` answers).
+
+  **A context can lie in a repository that holds other things as well,** code for one. A pull
+  takes over the whole branch, not only the context, and that is not this procedure's to do. So
+  fetch first and look at what would come, each with about twenty seconds at most:
 
   ```bash
-  git -C <place>/context pull --ff-only
+  git -C <place>/context fetch
+  git -C <place>/context diff --name-only HEAD...@{u}
   ```
 
-  - It says the branch is up to date: say nothing.
-  - It brought something: say nothing yet; what came is named under 2.
+  - Nothing listed: the branch is up to date. Say nothing.
+  - Every file listed lies in the `context` folder: take it over with
+    `git -C <place>/context pull --ff-only`.
+  - A file outside the `context` folder is listed: do not pull. One line: "Your context has a
+    newer state on the remote, and it comes together with changes outside your context
+    (<a file or two>). I have not pulled; `git pull` brings both when you are ready." Then carry
+    on as after a refused pull, below: point 2 names what waits on the remote. If the rules of
+    the project say to pull the whole repository, the rules win and you pull.
+
+  What the fetch or the pull then says:
+
+  - The pull brought something: say nothing yet; what came is named under 2.
   - It refuses because a file changed here and there, or because the two sides have gone
     different ways: one line, "Your context has a newer state on the remote that I could not
     take over by itself: <the reason git gave, in plain words>. I am working with the state on
@@ -238,6 +254,10 @@ from there: `git -C <place>/context show @{u}:./session-index.md`.
   The first line it prints is the latest change; name that one, and if there were more, say how
   many ("changed 3 times, last on <date> by <name>"). These two are the files that tell an
   agent how to behave; the person should know when they changed without them.
+- A file under `session-logs/` that was **changed or removed** (the line begins with `M`, `D`
+  or `R`, not with `A`) is named, with who and when, by the same `git log` call: "A closed
+  session log was changed after it was written: <file>, on <date> by <name>." A log is history
+  and is not edited after the close; when one was, the person should know. Do not undo it.
 - Anything else that changed (the state, decisions, the work list) is not listed. It belongs to
   the sessions that are named.
 
@@ -303,8 +323,8 @@ read neither and say nothing about this part.** Check the cases in this order.
    `context/scripts/VERSION`, or that file is missing.
 6. The `rules-version:` line in `context/rules.md` is missing or lower than the one in
    `scaffold/rules.md`, beside this file.
-7. `context/session-index.md`, `context/topics.md`, `context/facts.md` or `context/pointer.md`
-   does not exist.
+7. `context/session-index.md`, `context/topics.md`, `context/facts.md`, `context/pointer.md`
+   or `context/handover.md` does not exist.
 
 If there is no `scaffold/` beside this file, cases 5 and 6 do not apply. In a context that
 `first-run.md` has just created, cases 4 to 7 find nothing to do.
@@ -508,7 +528,9 @@ What counts as a trace, strongest first:
 
 - commits since the start (`git log --since`), in the folder of the context and in the working
   folder, where they are repositories;
-- what the session itself wrote: entries in `context/decisions.md` that still say
+- **its section in `context/handover.md`**, the one headed with that topic and start time. It
+  is the session's own account of where it stood, and the strongest trace there is;
+- what else the session itself wrote: entries in `context/decisions.md` that still say
   `(open session …)` for that topic and start time, items on the work list created since, files
   in `context/observations/` dated since;
 - files of the project **outside `context/`** that were changed after the start.
@@ -523,7 +545,18 @@ assigning them. Then ask, once per open session, with the AskUserQuestion tool w
 Always ask; never close a session silently. First option, the usual case:
 
 - **It is finished, close it.**
-  - *Traces:* write the missing log to `context/session-logs/<date>_<slug>-reconstructed.md`,
+  - *It left a section in `context/handover.md`:* the session wrote its own handover, so the
+    log is not a reconstruction. Write `context/session-logs/<date>_<slug>.md`, dated with the
+    day the session started, in the normal shape; the slug names what the section lists as
+    done, and the handover has no line on the energy of the session. "What happened" is what the section lists
+    under "Done so far", with the commits and changed files you found; the Continuation Thread
+    is its "Open" and its "Next", word for word. One line directly under the title says: "Closed
+    by the next session, from the handover the session kept while it ran (last updated <time>)."
+    `Closed` is the time in "Updated". Then add its line to the index, complete its entries in
+    `context/decisions.md` and remove the row, as described under "Traces" below, and remove the
+    section from `context/handover.md`. Say in one line that the project state was not updated
+    for that session.
+  - *Other traces, and no such section:* write the missing log to `context/session-logs/<date>_<slug>-reconstructed.md`,
     dated with the day the session started; the slug is the main subject of the traces, or the
     topic if they name none. It has the normal shape with its head, filled from the commits, the
     changed files and the entries the session left. Three things are different, because a
@@ -544,7 +577,8 @@ Always ask; never close a session silently. First option, the usual case:
     could not see. Then remove the row.
   - *No traces:* remove the row and say in one line that nothing followed that start. Do not
     write a log. A log built from a start alone describes work that never happened.
-- **It is still running somewhere else.** Leave the row alone and carry on. If it is the same
+- **It is still running somewhere else.** Leave the row and its section in
+  `context/handover.md` alone and carry on. If it is the same
   topic as this session, the Ready line says that two sessions now work on it; do not say it
   here as well.
 
@@ -568,6 +602,12 @@ close.
 
 This row is the session anchor. It stays until `/session-end` removes it.
 
+**Then open the handover of this session.** In `context/handover.md`, add at the bottom a
+section headed `## <topic> — started <YYYY-MM-DD HH:MM>`, with the same topic and time as the
+row, and one line: `**Updated:** <the same time>`. Create the file with a heading if it is not
+there. Change no other section. "The handover is kept while the session runs", below, says how
+it is filled.
+
 ## Step 5: Pick up the thread
 
 **Find the thread of this topic.** In `context/session-index.md`, take the newest line that
@@ -587,6 +627,11 @@ without changing anything on this device
 (`git -C <place>/context show @{u}:./session-logs/<file>`), and begin from it. Say one line
 before: "The last session on <topic> is not on this device yet; I read its handover from the
 remote."
+
+**If an open session on this topic is still running elsewhere** (Step 3) and its section in
+`context/handover.md` holds more than its first line, that section is newer than any log. Say
+where it stands, in one or two sentences, before the thread of the last closed session: "A
+session on <topic> is still open and noted at <time>: <its Open and Next, shortened>."
 
 **In a context that has no session yet** (right after the first run, or while
 `context/session-index.md` holds no line of a session) there is nothing to pick up. Skip this
@@ -743,6 +788,27 @@ For a rule or a fact, ask in plain words, one line: "Shall I keep this under <se
 line>'?" Do not save it
 up for the close, where the question arrives when the person has already stopped thinking about
 it.
+
+## The handover is kept while the session runs
+
+A session that is never closed has no log. Its section in `context/handover.md` is what remains
+of it: the next start on this topic reads it and makes the log from it. So the section says, at
+any moment, what you would hand over if the session ended now.
+
+**Rewrite your section, in place, at these moments and no others:**
+
+- when a piece of work is finished: a file written, a change made, a result the person accepted;
+- when you write a decision into `context/decisions.md`;
+- when the direction changes, or the session moves to another topic;
+- before a step after which you may no longer remember the conversation: a long run, handing
+  the work to another agent, or when the tool says the conversation is about to be shortened.
+
+**What it holds:** the line `**Updated:**` with the time now, and three short parts: "Done so
+far", "Open" and "Next", as `context/handover.md` shows them. Ten lines at most. It is the state
+now, not a diary: replace what is no longer true. Read the file again before you write, and
+change only the section with your topic and start time.
+
+Say nothing about it. It is the loop's own file, like the row in `context/session-active.md`.
 
 ## Drift monitor — runs for the whole session
 
