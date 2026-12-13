@@ -545,6 +545,11 @@ assigning them. Then ask, once per open session, with the AskUserQuestion tool w
 Always ask; never close a session silently. First option, the usual case:
 
 - **It is finished, close it.**
+  - *Its log is already there:* a log in `context/session-logs/` with the topic of the row and a
+    `Closed` time after the row's start means the close was begun and not finished. That log is
+    the record; write no second one. Do what is missing: its line in the index (Step 1b), its
+    entries in `context/decisions.md`, the row, its section in `context/handover.md`. Say in
+    one line what was missing.
   - *It left a section in `context/handover.md`:* the session wrote its own handover, so the
     log is not a reconstruction. Write `context/session-logs/<date>_<slug>.md`, dated with the
     day the session started, in the normal shape; the slug names what the section lists as

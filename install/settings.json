@@ -8,6 +8,15 @@
             "command": "$CLAUDE_PROJECT_DIR/.claude/hooks/session-context.sh"
           }
         ]
+      },
+      {
+        "matcher": "compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$CLAUDE_PROJECT_DIR/.claude/hooks/handover-reminder.sh post"
+          }
+        ]
       }
     ],
     "PreToolUse": [
@@ -17,6 +26,16 @@
           {
             "type": "command",
             "command": "$CLAUDE_PROJECT_DIR/.claude/hooks/delete-guard.sh"
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$CLAUDE_PROJECT_DIR/.claude/hooks/handover-reminder.sh pre"
           }
         ]
       }

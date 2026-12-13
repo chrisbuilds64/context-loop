@@ -34,6 +34,12 @@ by a program.**
   the log. If you never close, the next `/session-start` on that topic finds it, asks, and
   writes the log from it. Until now such a session left only its decisions and a log
   reconstructed from traces.
+- **The handover survives a shortened conversation.** A third hook tells the summary to keep
+  that a session is open, and reminds the agent afterwards to read its section in
+  `context/handover.md` and bring it up to date. A reminder, not a guarantee.
+- **Three cases the close and the start did not know.** `/session-end` typed twice writes no
+  second log. A close that was begun and not finished is completed by the next start from the
+  log that is there. A missing `PROJECT-STATE.md` is put back from the starting files.
 - **A session log that was changed afterwards is named.** A closed log is history. Where the
   context is in git, the start and the close now say when one was edited or removed after it
   was written, with who and when.

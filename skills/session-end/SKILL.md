@@ -139,6 +139,12 @@ This holds even where the rules ask for a log at every close: a log records what
 nothing did. What `/session-start` cleared up at the beginning,
 such as an earlier session it closed, is not work of this session.
 
+**If this session was already closed in this conversation** — `/session-end` ran before, its log
+is written, and nothing has happened since — do nothing: no second log, no line, no commit. Say
+one line, "Already closed: <log name>.", and print the label of that log as Step 8 asks. If
+work did follow the first close, it is a new session without a start: write its log as usual,
+with the topic of the first one, and say in the report that it had no row to release.
+
 ## Step 3: Write the session log
 
 Create the file in the place, under the name and in the shape given in the rules, section
@@ -232,7 +238,9 @@ become, and write it after a yes. An observation on "hold" stays where it is.
 
 ## Step 4: Update the state
 
-Read `context/PROJECT-STATE.md` again now. Then change it in place, as the rules say, section
+Read `context/PROJECT-STATE.md` again now. If the file is not there, copy it from
+`scaffold/PROJECT-STATE.md` in the folder of `/session-start`, in the language of the context,
+and say in the report that it was missing. Then change it in place, as the rules say, section
 "What goes into the project state":
 
 - the date at the top;

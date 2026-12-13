@@ -100,16 +100,24 @@ fi
 
 if [ "$SKIPPED_SETTINGS" = "1" ]; then
   echo
-  echo "You already had $AGENT_DIR/settings.json, so yours was left alone. The two hooks are"
+  echo "You already had $AGENT_DIR/settings.json, so yours was left alone. The hooks are"
   echo "installed but not wired up. To use them, add this under \"hooks\" in that file:"
   echo
   echo '    "SessionStart": [{"hooks": [{"type": "command",'
   echo '      "command": "$CLAUDE_PROJECT_DIR/.claude/hooks/session-context.sh"}]}],'
   echo '    "PreToolUse": [{"matcher": "Bash", "hooks": [{"type": "command",'
-  echo '      "command": "$CLAUDE_PROJECT_DIR/.claude/hooks/delete-guard.sh"}]}]'
+  echo '      "command": "$CLAUDE_PROJECT_DIR/.claude/hooks/delete-guard.sh"}]}],'
+  echo '    "PreCompact": [{"hooks": [{"type": "command",'
+  echo '      "command": "$CLAUDE_PROJECT_DIR/.claude/hooks/handover-reminder.sh pre"}]}]'
+  echo
+  echo "and, as a second entry in \"SessionStart\":"
+  echo
+  echo '    {"matcher": "compact", "hooks": [{"type": "command",'
+  echo '      "command": "$CLAUDE_PROJECT_DIR/.claude/hooks/handover-reminder.sh post"}]}'
   echo
   echo "Without the first the loop works the same; /session-start reads the files itself."
   echo "Without the second nothing stops the agent from deleting the context folder."
+  echo "Without the last two a long conversation may forget the handover it keeps."
 fi
 
 echo

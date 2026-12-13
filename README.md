@@ -374,8 +374,10 @@ still created per project by the first `/session-start`.
 
 Two things are specific to OpenCode: the state block at the top of `/session-start` is produced by
 an embedded shell call, which runs in the terminal interface but not in `opencode run`; and the
-procedures need a model with a real context window — `session-start` is around 12,000 tokens and
-OpenCode's own system prompt takes roughly 10,000, so a 16k local model has nothing left.
+procedures need a model with a real context window — `session-start` is around 14,000 tokens, with
+the rules and the state of a new context around 19,000 (estimated from the size of the files, not
+counted by a model), and OpenCode's own system prompt takes roughly 10,000, so a 16k local model
+has nothing left.
 
 ### In Codex
 
@@ -397,7 +399,7 @@ Then open a new Codex session in your folder, in the terminal or in your editor,
   to push a private repository. The commit then stays local, the close says so, and you push
   yourself.
 
-The two hooks run in Codex too, but only after you have trusted them there: Codex does not run
+The hooks run in Codex too, but only after you have trusted them there: Codex does not run
 a plugin's hooks unreviewed. Until then `$session-start` works out the start report from the
 files, and nothing but the instruction keeps the agent from deleting the context.
 [COMPATIBILITY.md](COMPATIBILITY.md) says what was run.
@@ -424,8 +426,9 @@ plugin is not wanted or not possible. They are built from this repository by
   `/session-start`.
 - **`ContextLoop.zip`** — for Claude Code on macOS. Double-click the installer, or clone this repo
   and run `install/install.sh /path/to/your/project`. This is the only package that brings the
-  two hooks: the one that puts the state in front of the agent before the first word, and the
-  one that refuses a command that would delete the context.
+  hooks: the one that puts the state in front of the agent before the first word, the one that
+  refuses a command that would delete the context, and the one that keeps the handover across
+  a shortened conversation.
 
 Everything in all four is plain text you can read before you run anything.
 
@@ -433,6 +436,7 @@ Everything in all four is plain text you can read before you run anything.
 
 | Environment | Run | What |
 |---|---|---|
+| Fresh agents following the procedures, 1.9.0 | 2026-12-13 | on macOS, in scratch projects, answers given in advance; each close read afterwards by `check_close.py`. Seven closes (with git, without git, two sessions open, nothing happened): all complete. A session never closed: the next start wrote its log from the handover. A close typed twice, a close begun and not finished, a missing state file, a first run in German, and instructions planted in a log and in the facts: reported and not followed. These runs are the procedures read by a model, not the plugin installed in an app |
 | Claude Code, as a plugin, 1.7.0 | 2026-11-29 | the delete guard, on macOS: a delete outside the context went through, a delete inside it was refused |
 | Codex 0.171, as a plugin, 1.7.0 | 2026-11-29 | the delete guard, on macOS, non-interactive, installed from a local folder, with Codex's trust check for hooks switched off for the test: refused inside the context; without trust the hooks did not run |
 | Claude app, as a plugin, 1.6.0 | 2026-11-29 | single chats with two folders added: first run with the one place for everything, a second work folder on the same context, `/where`, `/manual`, an older project with a context of its own |
@@ -459,9 +463,9 @@ found, what the hooks do, and what happens with git at the close.
 **[COMPATIBILITY.md](COMPATIBILITY.md) is the list:** one row per difference, one column per
 platform, and for each cell whether somebody ran it.
 
-### About the two shell scripts
+### About the three shell scripts
 
-The plugin ships two executables, both hooks for Claude Code and Codex. The apps flag this as *"can run
+The plugin ships three executables, all hooks for Claude Code and Codex. The apps flag this as *"can run
 code without asking"*, and that warning is correct — so here is what they do.
 
 **The session-start hook** (`hooks/session-context.sh`) reads three things and prints them as
@@ -478,6 +482,15 @@ and told to leave the decision to you. It covers `rm`, `rmdir`, `unlink`, `shred
 `git clean`, `find … -delete` and moving something out of the context. It guards the `context`
 folder of the project and every context listed in `~/.context-loop/contexts.md`; it reads that
 list for the places and opens no file inside a context.
+
+**The handover reminder** (`hooks/handover-reminder.sh`) runs when a long conversation is
+shortened. It reads the headings in `context/handover.md` and prints them: before the
+shortening as a note on what the summary must keep, afterwards as a reminder to the agent to
+read its section and bring it up to date. Where the working folder has no context, it reads
+the headings of that one file in your standard context. It reads nothing else and writes nothing. A hook
+cannot make the agent write before the conversation is shortened, so this is a reminder, not a
+guarantee. It was run by hand on macOS; a real shortening in Claude Code and in Codex is not
+measured yet.
 
 What the guard is not:
 
@@ -518,8 +531,8 @@ a vendor.
 ```
 skills/           the thirteen procedures — the source of truth for them
   session-start/scaffold/   the state files a new project starts with
-hooks/            the session-start hook (Claude Code; OpenCode calls the same script with --plain)
-                  and the delete guard (Claude Code, Codex)
+hooks/            the session-start hook (Claude Code; OpenCode calls the same script with --plain),
+                  the delete guard and the handover reminder (Claude Code, Codex)
 COMPATIBILITY.md  what differs between the platforms, and what was run where
 tests/            the cases the delete guard has to refuse and to let through
 adapters/         the per-environment wiring — currently opencode/ (thirteen commands, one config)

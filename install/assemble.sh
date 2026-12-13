@@ -119,12 +119,13 @@ case "$MODE" in
   cp -R "$ROOT/skills" "$OUT/.claude/skills"
   cp "$ROOT/hooks/session-context.sh" "$OUT/.claude/hooks/session-context.sh"
   cp "$ROOT/hooks/delete-guard.sh" "$OUT/.claude/hooks/delete-guard.sh"
+  cp "$ROOT/hooks/handover-reminder.sh" "$OUT/.claude/hooks/handover-reminder.sh"
   cp "$ROOT/install/settings.json" "$OUT/.claude/settings.json"
   cp "$ROOT/template/CLAUDE.md" "$OUT/CLAUDE.md"
   cp "$ROOT/template/.gitignore" "$OUT/.gitignore"
   cp "$ROOT/template/.gitattributes" "$OUT/.gitattributes"
   cp "$ROOT/template/README.md" "$OUT/README.md"
-  chmod +x "$OUT/.claude/hooks/session-context.sh" "$OUT/.claude/hooks/delete-guard.sh"
+  chmod +x "$OUT/.claude/hooks/session-context.sh" "$OUT/.claude/hooks/delete-guard.sh" "$OUT/.claude/hooks/handover-reminder.sh"
 
   COUNT=$(ls -1 "$OUT/.claude/skills" | wc -l | tr -d ' ')
   [ "$COUNT" = "13" ] || { echo "assemble: expected 13 skills, found $COUNT" >&2; exit 1; }
