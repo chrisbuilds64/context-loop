@@ -2,6 +2,22 @@
 
 **Your assistant remembers for itself. This is the memory that belongs to you.**
 
+**Start small.** Two commands carry it: `/session-start` picks up where the last session
+stopped, `/session-end` writes down what the next one needs. Everything else is optional and
+waits until you want it: a work list, audits, observations, several agents, work from the phone.
+
+**Not tied to one tool.** It is plain files and plain text procedures. It has been run in
+Claude Code, the Claude apps, Codex and OpenCode, and a tool that reads `AGENTS.md` can use
+it. On macOS so far; Windows is untested. What was run where is [listed below](#what-runs-where).
+
+**The first start, in three steps:**
+
+1. Install it for your tool ([Install](#install); in Claude Code two lines).
+2. Type `/session-start` and answer one question: where your files should live.
+3. Work. When you stop, type `/session-end`.
+
+The rest of this page is for looking things up.
+
 Every AI assistant now keeps a memory of its own. Each one keeps it for itself: what one tool
 learned about your work stays in that tool, often on one computer, in a form you cannot read
 as a whole, correct line by line or take with you.
@@ -31,7 +47,7 @@ more than one tool or device, and want to be able to read, correct and move what
 ships with does that, and so do tools that record every session automatically. Context Loop
 asks for two commands per session and gives you files you can stand behind.
 
-Thirteen procedures, a handful of files, MIT licensed. No account, no service, no telemetry.
+Two procedures to begin with, thirteen in all, a handful of files, MIT licensed. No account, no service, no telemetry.
 What changed in each version: [CHANGELOG.md](CHANGELOG.md). What differs between Claude, Codex and
 the others: [COMPATIBILITY.md](COMPATIBILITY.md).
 
@@ -455,8 +471,10 @@ questions were given in advance.*
 
 ## What runs where
 
-Two platforms are supported officially: **Claude** (Claude Code and the Claude apps) and
-**ChatGPT/Codex** (OpenAI). OpenCode works and is listed. The loop is the same everywhere; what
+Context Loop is built without a tool in mind: files and text. It has been run in **Claude**
+(Claude Code and the Claude apps), **ChatGPT/Codex** (OpenAI) and **OpenCode**; whatever goes
+into the package is built and checked for the first two. A tool that is not listed is untested,
+not excluded. The loop is the same everywhere; what
 differs is how you call a procedure, whether questions come as dialogs, how your context is
 found, what the hooks do, and what happens with git at the close.
 

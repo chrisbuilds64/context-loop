@@ -2,10 +2,11 @@
 
 Where Context Loop runs, and what is different in each place.
 
-**Two platforms are supported officially: Claude (Anthropic) and ChatGPT/Codex (OpenAI).**
-Whatever goes into the package is built and checked for both, and where the handling differs,
-the difference is listed here. OpenCode is listed because it works; it does not carry that
-promise. When a platform is added, this list grows by a column.
+**Context Loop is built without a tool in mind: plain files and plain text procedures.** It
+has been run in Claude (Anthropic), ChatGPT/Codex (OpenAI) and OpenCode. Whatever goes into the
+package is built and checked for Claude and Codex, and where the handling differs, the
+difference is listed here; OpenCode works and does not carry that promise. A tool that is not
+listed is untested, not excluded: one that reads `AGENTS.md` can use the procedures as files. When a platform is added, this list grows by a column.
 
 The loop itself is the same everywhere: the `context` folder has the identical shape, and the
 procedures are the same text. One project can be worked on from any of them.
