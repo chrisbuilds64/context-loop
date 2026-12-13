@@ -42,7 +42,9 @@ this project holds:
    `scaffold/todo.schema.json` to theirs and leave the rest.
 3. Never touch `context/todo.json`. It is their list.
 
-Say in one line what was updated, then carry on.
+Say in one line what was updated, then carry on: "Context Loop's tools in your context were
+brought up to date: <what is new, in a few words>." From 4 to 5 that is: "a program that
+checks whether a session was closed completely."
 
 ## 3. Rules from an earlier version — offer the update
 
@@ -212,9 +214,9 @@ If something was changed and you have not said so yet, say in one line what.
 
 ## 4. A file of the standard is missing — create it
 
-**Trigger:** `context/session-index.md`, `context/topics.md`, `context/facts.md` or
-`context/pointer.md` or `context/handover.md` does not exist. If all five are there, skip this part entirely and never
-mention it.
+**Trigger:** one of these five does not exist: `context/session-index.md`,
+`context/topics.md`, `context/facts.md`, `context/pointer.md`, `context/handover.md`. If all
+five are there, skip this part entirely and never mention it.
 
 Copy the missing file from `scaffold/`, beside this file; if there is no `scaffold/`, write it
 with the heading and the one line of format given in the rules (`facts.md`: the two sections
@@ -226,6 +228,8 @@ translate the text and the headings of `facts.md` and `pointer.md` as the first 
 Say nothing about the index and the topic list. If `facts.md` was created here and part 3 above did
 not just speak about it, say one line: "New: `facts.md` holds what is true about your project
 and about you. `/reclaim` brings in what this tool has kept about you in its own memory."
+If `handover.md` was created here, say one line: "New: `handover.md`. While a session runs,
+your agent keeps there where it stands, so that a session you forget to close is not lost."
 
 ## How to get a newer version
 
