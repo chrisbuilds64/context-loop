@@ -1,6 +1,6 @@
 ---
 name: session-end
-description: Close the current session. Writes a session log ending in a Continuation Thread, adds its line to the session index, records the decisions, updates PROJECT-STATE.md in place, releases the topic in session-active.md, and commits. Use at the end of every working session.
+description: Close the current session, or keep the result of a conversation that was never started as one. Writes a session log ending in a Continuation Thread, adds its line to the session index, records the decisions, updates PROJECT-STATE.md in place, releases the topic in session-active.md, and commits. Use at the end of every working session, and whenever a conversation turned out to be worth keeping. `/session-start` is not a condition.
 disable-model-invocation: true
 argument-hint: "[optional: slug for the session log filename]"
 ---
@@ -43,11 +43,58 @@ in the working folder; the place on the line marked `default` in the file
 session whose `context/rules.md` says `default-context: yes`. Read `context/…` as a path inside
 that place, in commands as well.
 
-**If there is none,** this session ran without a reachable context: on a phone, in a chat with
-no folder, in another tool. If the person has a context somewhere else, the session need not be
-lost. Ask once, yes or no: "I cannot reach your context from here. Shall I write this session
-as one file that `/session-import` brings into your context later?" On yes, write the session
-as described in Steps 1 to 3, with these differences, and then stop:
+**A close without a start.** A conversation often turns out to be worth keeping only along the
+way. `/session-start` is not a condition for `/session-end`: if it did not run in this
+conversation, close all the same, in the context found above, with these differences:
+
+- **The topic** was never declared. Take the one in `context/topics.md` that the conversation
+  was about; if none fits, give it a short name of its own and add it there (Step 1). Do not
+  ask. Say one line: "Filed under <topic>. Say so if it belongs somewhere else."
+- **The agent** is the one in `context/agents/agent-registry.md`; with several, the one whose
+  row names the topic, otherwise the first.
+- **There is no row and no handover section to remove,** and no start time. Step 5 has nothing
+  to do, and the check of Step 6c runs as
+  `python3 context/scripts/check_close.py --log <log file> --no-start`.
+- **The decisions** were not written while the conversation ran. Write them now, in Step 3b,
+  each with the name of this log.
+- **Ask nothing that can wait.** The offer to put something on the work list (Step 3c) is not
+  made: what is open stands in the log and in the state. The question about the pointer
+  (Step 6b) is not asked at a close that set up the context; it comes at the next close.
+- **The report names the log by its full path** before anything else, so that the person can
+  open it: "Your session log: <full path>."
+- Everything else is the full close: the log in the shape of the rules, its line in the index,
+  the decisions, the state, the commit.
+
+A decision is what the person decided. An idea that was raised and dropped is not one: it
+belongs in "What happened", or nowhere.
+
+**If there is no context,** look at what can be done, in this order:
+
+1. *The person has none yet, and a folder can be written to.* Then this close sets one up. Read
+   `first-run.md` in the folder of the `/session-start` procedure and do its parts "No context
+   yet — ask where it should live, and create it", "The language of the context" and, in Claude
+   Code, "Claude Code: let it reach the context". That is one question: where the files should
+   live. Where that file says to run `/session-start` again, read `/session-end`; do not start
+   a session and do not go back to the start procedure. Then close in the new context as "A
+   close without a start" above. If you cannot tell whether the person has a context, the
+   question of that part answers it: "I already have a context" is one of its options.
+2. *The person has a context that cannot be reached from here* (they say so, or they chose "I
+   already have a context" and its folder is not connected), *or an answer of that part ends
+   without a place:* nothing is set up. The session need not be lost. Ask once, yes or no: "I
+   cannot reach your context from here. Shall I write this session as one file that
+   `/session-import` brings into your context later?"
+3. *Nothing can be written at all* (a chat without a folder): the same question; on yes the
+   file is shown as text to copy.
+
+**If writing fails** (the place refuses the file, at any step), stop at the first refused
+write: write nothing further into the context, and name what was already written there (a new
+topic, a line). Say so with the reason. Do not report a close, run no check, and do not write
+into another context instead. Offer the one file for
+`/session-import` as in 2, and say plainly which of the two happened in the end: a log filed in
+the context with its line in the index, or a file that still has to be imported.
+
+On yes to the import file, write the session as described in Steps 1 to 3, with these
+differences, and then stop:
 
 - It is one file, `<YYYY-MM-DD>_<slug>.md`, in the working folder; where there is no folder to
   write to, show it as text to copy.
@@ -79,8 +126,9 @@ as described in Steps 1 to 3, with these differences, and then stop:
 
 Then say where the file is and how it comes home: "Give this file to `/session-import` in a
 session that reaches your context." Print its name without path or extension in a code block
-as the last thing, as Step 8 describes. On no, or if the person has no context yet, say in one line
-that `/session-start` sets one up, and stop.
+as the last thing, as Step 8 describes. Say as well that this is a file to import, not a log
+filed in a context: no index knows it yet. On no, say in one line that nothing was written, and
+stop.
 
 
 Read `context/rules.md` if you have not read it in this session. It says what a session log
@@ -113,7 +161,8 @@ tell the user that the next `/session-start` creates the file.
 
 From this conversation: today's date and the time now, which agent worked, which topic was
 declared, and every other topic the session moved to and stayed with. If any of it is missing,
-look at the beginning of the conversation before asking.
+look at the beginning of the conversation before asking. In a conversation without a start,
+topic and agent come from "A close without a start" in Step 0, without a question.
 
 Use the topic names from `context/topics.md`. A topic the session moved to that is not in the
 list yet is added there now, as `/session-start` does: a short name, today's date, and one line

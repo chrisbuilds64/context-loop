@@ -116,6 +116,15 @@ class Case(unittest.TestCase):
         self.assertState(checks, "history", "unchecked")
         self.assertState(checks, "log head", "ok")
 
+    def test_close_without_a_start(self):
+        self.commit_all()
+        checks = self.run_check("--log", LOG, "--no-start")
+        self.assertState(checks, "decisions", "ok")
+        self.assertState(checks, "log head", "ok")
+        self.assertNotIn("session released", checks)
+        self.assertNotIn("handover removed", checks)
+        self.assertEqual([c for c in checks.values() if c["state"] == "FAIL"], [])
+
     def test_session_in_which_nothing_happened(self):
         checks = self.run_check("--no-log", "--topic", TOPIC, "--started", STARTED)
         self.assertState(checks, "session released", "ok")

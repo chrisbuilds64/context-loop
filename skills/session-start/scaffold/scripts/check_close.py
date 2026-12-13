@@ -8,6 +8,7 @@ whether it was done, so that "closed" is a finding and not the agent's own word 
         --topic website --started "2026-01-15 09:30"
 
     python3 context/scripts/check_close.py --no-log --topic website --started "2026-01-15 09:30"
+    python3 context/scripts/check_close.py --log 2026-01-15_csv-import.md --no-start
     python3 context/scripts/check_close.py --history --since <commit>
 
 Every check ends in one of three states:
@@ -214,7 +215,7 @@ def check_handover_removed(r, context, topic, started):
         r.add(OK, "handover removed", "handover.md holds no section of this session")
 
 
-def check_decisions(r, context, topic, started, log_name):
+def check_decisions(r, context, topic, started, log_name, no_start=False):
     text = read(context / "decisions.md")
     if text is None:
         r.add(UNCHECKED, "decisions", "decisions.md is not there")
@@ -227,6 +228,9 @@ def check_decisions(r, context, topic, started, log_name):
         else:
             named = text.count(log_name) if log_name else 0
             r.add(OK, "decisions", f"none left open for this session; {named} name the log")
+    elif no_start:
+        named = text.count(log_name) if log_name else 0
+        r.add(OK, "decisions", f"the session had no start, so none can point to it as open; {named} name the log")
     else:
         r.add(UNCHECKED, "decisions", "no --topic and --started given")
 
@@ -320,6 +324,8 @@ def main():
     p.add_argument("--no-log", action="store_true", help="nothing happened in the session; no log was written")
     p.add_argument("--topic", help="the topic the session was started with")
     p.add_argument("--started", help='its start time, "YYYY-MM-DD HH:MM", as in session-active.md')
+    p.add_argument("--no-start", action="store_true",
+                   help="the session was closed without a start: it has no row and no handover section")
     p.add_argument("--history", action="store_true", help="only check whether closed logs were changed")
     p.add_argument("--since", help="with --history: the commit to compare from")
     p.add_argument("--json", action="store_true")
@@ -346,9 +352,10 @@ def main():
             check_index(r, context, a.log, head)
             check_topics(r, context, head)
             check_state(r, context, head, a.log)
-        check_decisions(r, context, a.topic, a.started, a.log)
-        check_released(r, context, a.topic, a.started)
-        check_handover_removed(r, context, a.topic, a.started)
+        check_decisions(r, context, a.topic, a.started, a.log, a.no_start)
+        if not a.no_start:  # a session without a start has neither a row nor a section
+            check_released(r, context, a.topic, a.started)
+            check_handover_removed(r, context, a.topic, a.started)
         version = setting(context, "rules-version")
         push = setting(context, "push-at-close")
         push_expected = push == "yes" or (push is None and (version or "0").isdigit() and int(version) >= 6)
