@@ -16,10 +16,10 @@ hear what you find.
 
 ---
 
-## 1.9.0 — not published yet
+## 1.9.0 — 2026-12-13
 
-**The first session starts with one question, every start reads less, and a close is checked
-by a program.**
+**It begins with the end: one command keeps a conversation, a program checks the close, and a
+session you forget to close is not lost.**
 
 - **A close is checked, not only announced.** After `/session-end` a small script,
   `context/scripts/check_close.py`, reads the files and says for each of eight points whether it

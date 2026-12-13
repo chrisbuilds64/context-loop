@@ -47,13 +47,15 @@ install instructions.
 | **`reclaim`: leaving the pointer** | writes it into `CLAUDE.md`, `AGENTS.md` and the memory index, after a yes | gives you the text to paste into the project's instructions; what the app remembers you delete there yourself | writes it into `AGENTS.md`, after a yes | writes it into `AGENTS.md`, after a yes |
 | **Getting a new version** | `/plugin marketplace update chrisbuilds64`, then a new session | Plugins → the marketplace → Check for updates, then a new chat | `codex plugin marketplace upgrade`, then `codex plugin add context-loop@chrisbuilds64` | download the package again |
 
-## The two hooks, platform by platform
+## The hooks, platform by platform
 
-The package ships two shell scripts as hooks: one reports the state at the start, one refuses a
-shell command that would delete the context. The README says what each does.
+The package ships three shell scripts as hooks: one reports the state at the start, one refuses
+a shell command that would delete the context, and one, new in 1.9.0, reminds the agent of its
+handover when a long conversation is shortened. The README says what each does.
 
-- **Claude Code.** Both run as soon as the plugin is installed. Run on macOS.
-- **Codex.** Codex reads the same hook file and runs the same two scripts, but only after you
+- **Claude Code.** All three run as soon as the plugin is installed. The first two were run on
+  macOS; the third was run by hand, a real shortening was not.
+- **Codex.** Codex reads the same hook file and runs the same scripts, but only after you
   have trusted them: it does not run a plugin's hooks unreviewed. Run on 2026-11-29 with Codex
   0.171 on macOS, in a non-interactive run with the trust check switched off for the test:
   the delete inside the context was refused, the file was still there. Without trust, the

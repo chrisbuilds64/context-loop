@@ -88,7 +88,7 @@ context/rules.md               how the loop behaves here — yours to change, ne
 .claude/skills/doc-audit/      every 14 days: do the files above still tell the truth
 .claude/hooks/                 two scripts: one puts open topics, uncommitted work and due audits in front
                                of the agent, one refuses a shell command that would delete context/
-.claude/settings.json          wires the two hooks up
+.claude/settings.json          wires the hooks up
 context/PROJECT-STATE.md       what is being worked on now
 context/session-active.md      which topics are claimed
 context/session-logs/          one file per session, each ending in a Continuation Thread
