@@ -29,6 +29,9 @@ it. On macOS so far; Windows is untested. What was run where is [listed below](#
 assistant reads or writes passes through the company whose model you use, as everything in
 that chat does. Context Loop itself sends nothing anywhere. More in [SECURITY.md](SECURITY.md).
 
+**You do not need git.** A plain folder on one computer is the default. Git comes in when you
+want history, several devices or the phone: [What it is kept in](#what-it-is-kept-in).
+
 The rest of this page is for looking things up.
 
 Every AI assistant now keeps a memory of its own. Each one keeps it for itself: what one tool
@@ -258,7 +261,11 @@ simplest case is a plain folder on one computer, and it stays the simplest.**
 | **A folder a sync service keeps on several devices** (Nextcloud, Dropbox, iCloud) | several computers of your own | per file, if the service keeps versions | only what the service records | not by the syncing itself; a chat in the cloud does not see your synced folder |
 | **A git repository with a private remote** | several devices, and chats in the cloud | complete | the author of each commit | yes: the chat attaches the repository |
 
-**With a plain folder** nothing happens besides reading and writing the files.
+**With a plain folder** nothing happens besides reading and writing the files. Everything
+that matters works: the log, the index, the decisions, the state, picking up next time. The
+limits: one computer, and no history, so a file that was overwritten is gone. Keep a backup of
+your own. The check after the close reports the two points that need git as unchecked, not as
+failed.
 
 **With a synced folder** the service decides which version arrives where. When it could not
 bring two versions of a file together, it leaves a second copy beside the first; the start
