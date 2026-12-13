@@ -59,7 +59,9 @@ conversation, close all the same, in the context found above, with these differe
   each with the name of this log.
 - **Ask nothing that can wait.** The offer to put something on the work list (Step 3c) is not
   made: what is open stands in the log and in the state. The question about the pointer
-  (Step 6b) is not asked at a close that set up the context; it comes at the next close.
+  (Step 6b) is not asked at a close that set up the context; it comes at the next close. In a
+  context that was there before, it is asked as Step 6b says: the pointer is what lets another
+  tool find these files.
 - **The report names the log by its full path** before anything else, so that the person can
   open it: "Your session log: <full path>."
 - Everything else is the full close: the log in the shape of the rules, its line in the index,
