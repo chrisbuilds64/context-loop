@@ -180,7 +180,7 @@ Better read here than found out later.
 | | |
 |---|---|
 | **Checked by a program** | the work list (`todo.py` refuses a change that would break it), the session-start hook's three facts, and since 1.9.0 the close: `check_close.py` reads the files after `/session-end` and says whether the log, its line in the index, the decisions, the state and the commit are there. It reads and changes nothing, and it needs Python |
-| **Enforced** | one thing, in Claude Code and in Codex: a shell command that would delete the `context` folder or something in it is refused before it runs (see [About the two shell scripts](#about-the-two-shell-scripts)) |
+| **Enforced** | one thing, in Claude Code and in Codex: a shell command that names the `context` folder or something in it as the target of a delete is refused before it runs. The guard reads the words of the command, not what it does: a target hidden in a variable, behind `xargs` or in a script passes, and emptying a file is not a delete (see [About the two shell scripts](#about-the-two-shell-scripts)) |
 | **Instructed, not enforced** | everything else. The procedures and `rules.md` are text the agent follows. It usually does; nothing forces it to, and a weaker model follows less of it |
 
 - **No search by meaning.** The index finds words. A session about "billing" is not found by
